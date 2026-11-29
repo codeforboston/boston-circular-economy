@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const MAX_INPUT_LENGTH = 100
 
@@ -8,37 +8,90 @@ export const Route = createFileRoute('/decide/')({
 })
 
 function DecidePage() {
-    const [itemInput, setItemInput] = useState('')
+  const [itemInput, setItemInput] = useState('')
 
   return (
-    <main>
-      <h1>Circular Economy Decision Tool</h1>
-      <HelpYouDecide value={itemInput   } onChange={setItemInput} />
+    <main className="decision-page">
+      <header className="city-header">
+        <div className="city-utility">
+          <span>Official website of the City of Boston</span>
+          <a href="#top">Here’s how you know</a>
+        </div>
+        <div className="city-main">
+          <button className="menu-button" type="button" aria-label="Open menu">
+            <span />
+            <span />
+            <span />
+          </button>
+          <Link to="/" className="bos-logo" aria-label="Boston home">B</Link>
+          <button className="language-button" type="button">🌐 Español</button>
+          <button className="search-button" type="button" aria-label="Search">⌕</button>
+        </div>
+      </header>
+
+      <section className="decision-panel">
+        <h1 className="decision-title">Help you decide</h1>
+        <p className="decision-intro">
+          We help you decide to repair, reuse, and recycle your items.
+        </p>
+        <div className="title-rule" />
+
+        <section className="decision-section" aria-labelledby="item-heading">
+          <h2 id="item-heading" className="section-heading">Decision tool</h2>
+          <div className="section-rule" />
+          <label className="field-label" htmlFor="item-input">Your item</label>
+          <input
+            id="item-input"
+            className="text-input"
+            type="text"
+            placeholder="Winter coat"
+            maxLength={MAX_INPUT_LENGTH}
+            value={itemInput}
+            onChange={(e) => setItemInput(e.target.value)}
+          />
+        </section>
+
+        <section className="decision-section" aria-labelledby="choose-heading">
+          <h2 id="choose-heading" className="section-heading">You choose</h2>
+          <div className="section-rule" />
+          <p className="field-help">Select the service type you know you want.</p>
+          <div className="choice-list">
+            <ChoiceCard title="Repair" description="Fix your items or learn skills. Find service providers." to="/decide" />
+            <ChoiceCard
+              title="Reuse"
+              description="Get, buy, or donate items. Find nearby locations."
+              to="/decide/reuse"
+              search={{ item: itemInput.trim() }}
+            />
+            <ChoiceCard title="Recycle" description="Can't repair or reuse? Find nearby recycling centers." to="/decide" />
+          </div>
+        </section>
+
+        <footer className="bos-footer">
+          <div className="footer-logo"><span>B</span></div>
+        </footer>
+      </section>
     </main>
   )
 }
-type HelpYouDecideProps = {
-    value: string
-    onChange: (value: string) => void
+
+type ChoiceCardProps = {
+  title: string
+  description: string
+  to: '/decide' | '/decide/reuse'
+  search?: { item: string }
 }
 
-function HelpYouDecide({ value, onChange }: HelpYouDecideProps) {
-    return (
-        <section
-        aria-labelledby="help-you-decide-heading"
-        style={{ background: '#f1f1f1', padding: '1rem'}}
-        >
-            <h2 id="help-you-decide-heading">Help you decide</h2>
-            <label htmlFor="item-input">What is your item?</label>
-            <input
-                id="item-input"
-                type="text"
-                placeholder="Clothing"
-                maxLength={MAX_INPUT_LENGTH}
-                value={value}
-                onChange={(e) => onChange(e.target.value)}
-                style={{ display: 'block', width: '100%', marginTop: '0.5rem' }}
-            />
-        </section>
-    )
+function ChoiceCard({ title, description, to, search }: ChoiceCardProps) {
+  return (
+    <Link
+      className="choice-card"
+      to={to}
+      search={search}
+      aria-label={`${title}: ${description}`}
+    >
+      <span className="choice-card-title">{title}</span>
+      <span className="choice-card-description">{description}</span>
+    </Link>
+  )
 }
