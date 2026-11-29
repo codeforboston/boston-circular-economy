@@ -400,6 +400,36 @@ body {
   padding: 24px 0 28px;
 }
 
+.join-faq {
+  margin: 0 -32px;
+  padding: 28px 32px;
+  background: #f1f1f1;
+}
+
+.join-faq .section-heading {
+  line-height: 1.2;
+}
+
+.join-faq details {
+  margin-top: 8px;
+  background: white;
+  color: #1871bd;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.join-faq summary {
+  padding: 16px;
+  cursor: pointer;
+  font-style: italic;
+}
+
+.join-faq details p {
+  margin: 0;
+  padding: 0 16px 16px;
+  color: #091f2f;
+  line-height: 1.45;
+}
+
 .button {
   min-height: 44px;
   display: inline-flex;

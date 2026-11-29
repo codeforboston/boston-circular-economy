@@ -69,6 +69,11 @@ function DecidePage() {
               to="/decide/recycle"
               search={{ item: itemInput.trim() }}
             />
+            <ChoiceCard
+              title="Join"
+              description="Learn new skills, attend an event, or connect with the circular economy community."
+              to="/decide/join"
+            />
           </div>
         </section>
 
@@ -83,7 +88,7 @@ function DecidePage() {
 type ChoiceCardProps = {
   title: string
   description: string
-  to: '/decide' | '/decide/reuse' | '/decide/recycle'
+  to: '/decide' | '/decide/reuse' | '/decide/recycle' | '/decide/join'
   search?: { item: string }
 }
 
