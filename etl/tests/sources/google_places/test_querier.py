@@ -42,6 +42,7 @@ def test_fetch_returns_raw_place(monkeypatch):
     assert results[0].payload == place
 
 def test_fetch_follows_next_page_token(monkeypatch):
+    """Check that the querier sends the next page token and returns both pages."""
     monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
 
     pages = [
