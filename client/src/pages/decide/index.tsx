@@ -1,12 +1,16 @@
 import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+// Maximum characters allowed for the free-text "Your item" input.
 export const MAX_INPUT_LENGTH = 100
 
+// Route definition for the main Decide landing page.
 export const Route = createFileRoute('/decide/')({
   component: DecidePage,
 })
 
+// Landing page that lets the user describe an item and pick a service type
+// (Repair, Reuse, Recycle, Join). Each choice links to its own decision page.
 function DecidePage() {
   const [itemInput, setItemInput] = useState('')
 
@@ -56,6 +60,7 @@ function DecidePage() {
           <div className="section-rule" />
           <p className="field-help">Select the service type you know you want.</p>
           <div className="choice-list">
+            {/* Service-type cards; each is a TanStack Router Link to its page. */}
             <ChoiceCard
               title="Repair"
               description="Fix your items or learn skills. Find service providers."
@@ -90,6 +95,7 @@ function DecidePage() {
   )
 }
 
+// Props for a single service-type card rendered as a router Link.
 type ChoiceCardProps = {
   title: string
   description: string
@@ -97,6 +103,7 @@ type ChoiceCardProps = {
   search?: { item: string }
 }
 
+// Renders a clickable card that navigates to `to`, forwarding `search` params.
 function ChoiceCard({ title, description, to, search }: ChoiceCardProps) {
   return (
     <Link

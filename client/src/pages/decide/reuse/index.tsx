@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+// Route definition for the Reuse decision page.
+// Accepts the `item` query param forwarded from /decide.
 export const Route = createFileRoute('/decide/reuse/')({
   validateSearch: (search: Record<string, unknown>) => ({
     item: typeof search.item === 'string' ? search.item : '',
@@ -8,6 +10,7 @@ export const Route = createFileRoute('/decide/reuse/')({
   component: ReusePage,
 })
 
+// Reuse options the user can choose from (donate, sell, give away, buy secondhand).
 const reuseChoices = [
   {
     value: 'donate',
@@ -31,6 +34,7 @@ const reuseChoices = [
   },
 ]
 
+// Collects reuse preferences and forwards them to /search as query params.
 function ReusePage() {
   const { item } = Route.useSearch()
   const [reuseChoice, setReuseChoice] = useState('')

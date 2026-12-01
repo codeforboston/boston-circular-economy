@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+// Route definition for the Join (community) decision page.
 export const Route = createFileRoute('/decide/join/')({
   component: JoinPage,
 })
 
+// Ways the user can get involved in the circular economy community.
 const waysToJoin = [
   {
     value: 'learn',
@@ -28,6 +30,7 @@ const waysToJoin = [
   },
 ]
 
+// Collects community interests and forwards them to /search, plus an FAQ section.
 function JoinPage() {
   const [interest, setInterest] = useState('')
   const [format, setFormat] = useState('')

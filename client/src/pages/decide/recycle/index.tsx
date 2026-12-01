@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+// Route definition for the Recycle decision page.
+// Accepts the `item` query param forwarded from /decide.
 export const Route = createFileRoute('/decide/recycle/')({
   validateSearch: (search: Record<string, unknown>) => ({
     item: typeof search.item === 'string' ? search.item : '',
@@ -8,6 +10,7 @@ export const Route = createFileRoute('/decide/recycle/')({
   component: RecyclePage,
 })
 
+// Recycling methods the user can choose from (curbside, drop-off, special, take-back).
 const recycleChoices = [
   {
     value: 'curbside',
@@ -31,6 +34,7 @@ const recycleChoices = [
   },
 ]
 
+// Collects recycling preferences and forwards them to /search as query params.
 function RecyclePage() {
   const { item } = Route.useSearch()
   const [recycleChoice, setRecycleChoice] = useState('')

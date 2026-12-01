@@ -1,3 +1,4 @@
+/* Global base styles: typography, colors, and box-sizing reset. */
 :root {
   text-rendering: optimizeLegibility;
   font-family: Arial, Helvetica, sans-serif;
@@ -13,11 +14,13 @@ body {
   box-sizing: border-box;
 }
 
+/* Page shell for the Decide flow. */
 .decision-page {
   min-height: 100vh;
   background: #f7f7f7;
 }
 
+/* City of Boston masthead (utility bar + main header row). */
 .city-header {
   background: #091f2f;
   color: white;
@@ -101,6 +104,7 @@ body {
   line-height: 1;
 }
 
+/* Main white content card that holds each decision page. */
 .decision-panel {
   width: min(390px, calc(100% - 32px));
   margin: 0 auto 48px;
@@ -109,6 +113,7 @@ body {
   padding: 38px 32px 0;
 }
 
+/* Shared page/heading typography and the thick "title rule" dividers. */
 .decision-title,
 .reuse-heading h1 {
   margin: 0;
@@ -188,6 +193,7 @@ body {
   font-size: 16px;
 }
 
+/* Service-type choice cards on the Decide landing page. */
 .choice-list {
   display: grid;
   gap: 14px;
@@ -225,6 +231,7 @@ body {
   line-height: 1.35;
 }
 
+/* Back link + page heading used by the Reuse/Recycle/Join sub-pages. */
 .reuse-heading {
   position: relative;
 }
@@ -265,6 +272,7 @@ body {
   margin-bottom: 22px;
 }
 
+/* Question form shared by the Reuse/Recycle/Join decision pages. */
 .reuse-form fieldset {
   border: 0;
   border-bottom: 1px solid #d8d8d8;
@@ -332,6 +340,7 @@ body {
   line-height: 1.35;
 }
 
+/* Custom radio "mark" and selected-state styling for choice options. */
 .radio-mark {
   flex: 0 0 24px;
   width: 24px;
@@ -366,6 +375,7 @@ body {
   background: #1871bd;
 }
 
+/* Distance number input and its label. */
 .distance-control {
   display: block;
   color: #091f2f;
@@ -430,6 +440,7 @@ body {
   line-height: 1.45;
 }
 
+/* Primary/outline buttons and the dark city footer. */
 .button {
   min-height: 44px;
   display: inline-flex;
@@ -470,6 +481,7 @@ body {
   font-weight: 800;
 }
 
+/* Expand the content column on wider viewports. */
 @media (min-width: 700px) {
   .decision-panel {
     width: 420px;
