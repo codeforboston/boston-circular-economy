@@ -16,6 +16,7 @@ import { Route as DecideIndexRouteImport } from './pages/decide/index'
 import { Route as DevPrototypeFolderExampleIndexRouteImport } from './pages/dev/prototype-folder-example/index'
 import { Route as DevFuzzySearchIndexRouteImport } from './pages/dev/fuzzy-search/index'
 import { Route as DecideServiceTypeIndexRouteImport } from './pages/decide/service-type/index'
+import { Route as DecideRepairIndexRouteImport } from './pages/decide/repair/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,12 +54,18 @@ const DecideServiceTypeIndexRoute = DecideServiceTypeIndexRouteImport.update({
   path: '/decide/service-type/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DecideRepairIndexRoute = DecideRepairIndexRouteImport.update({
+  id: '/decide/repair/',
+  path: '/decide/repair/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/decide/': typeof DecideIndexRoute
   '/dev/': typeof DevIndexRoute
   '/search/': typeof SearchIndexRoute
+  '/decide/repair/': typeof DecideRepairIndexRoute
   '/decide/service-type/': typeof DecideServiceTypeIndexRoute
   '/dev/fuzzy-search/': typeof DevFuzzySearchIndexRoute
   '/dev/prototype-folder-example/': typeof DevPrototypeFolderExampleIndexRoute
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/decide': typeof DecideIndexRoute
   '/dev': typeof DevIndexRoute
   '/search': typeof SearchIndexRoute
+  '/decide/repair': typeof DecideRepairIndexRoute
   '/decide/service-type': typeof DecideServiceTypeIndexRoute
   '/dev/fuzzy-search': typeof DevFuzzySearchIndexRoute
   '/dev/prototype-folder-example': typeof DevPrototypeFolderExampleIndexRoute
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/decide/': typeof DecideIndexRoute
   '/dev/': typeof DevIndexRoute
   '/search/': typeof SearchIndexRoute
+  '/decide/repair/': typeof DecideRepairIndexRoute
   '/decide/service-type/': typeof DecideServiceTypeIndexRoute
   '/dev/fuzzy-search/': typeof DevFuzzySearchIndexRoute
   '/dev/prototype-folder-example/': typeof DevPrototypeFolderExampleIndexRoute
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/decide/'
     | '/dev/'
     | '/search/'
+    | '/decide/repair/'
     | '/decide/service-type/'
     | '/dev/fuzzy-search/'
     | '/dev/prototype-folder-example/'
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/decide'
     | '/dev'
     | '/search'
+    | '/decide/repair'
     | '/decide/service-type'
     | '/dev/fuzzy-search'
     | '/dev/prototype-folder-example'
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/decide/'
     | '/dev/'
     | '/search/'
+    | '/decide/repair/'
     | '/decide/service-type/'
     | '/dev/fuzzy-search/'
     | '/dev/prototype-folder-example/'
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   DecideIndexRoute: typeof DecideIndexRoute
   DevIndexRoute: typeof DevIndexRoute
   SearchIndexRoute: typeof SearchIndexRoute
+  DecideRepairIndexRoute: typeof DecideRepairIndexRoute
   DecideServiceTypeIndexRoute: typeof DecideServiceTypeIndexRoute
   DevFuzzySearchIndexRoute: typeof DevFuzzySearchIndexRoute
   DevPrototypeFolderExampleIndexRoute: typeof DevPrototypeFolderExampleIndexRoute
@@ -173,6 +186,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DecideServiceTypeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/decide/repair/': {
+      id: '/decide/repair/'
+      path: '/decide/repair'
+      fullPath: '/decide/repair/'
+      preLoaderRoute: typeof DecideRepairIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   DecideIndexRoute: DecideIndexRoute,
   DevIndexRoute: DevIndexRoute,
   SearchIndexRoute: SearchIndexRoute,
+  DecideRepairIndexRoute: DecideRepairIndexRoute,
   DecideServiceTypeIndexRoute: DecideServiceTypeIndexRoute,
   DevFuzzySearchIndexRoute: DevFuzzySearchIndexRoute,
   DevPrototypeFolderExampleIndexRoute: DevPrototypeFolderExampleIndexRoute,
