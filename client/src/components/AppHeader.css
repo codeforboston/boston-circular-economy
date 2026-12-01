@@ -1,0 +1,297 @@
+.app-header {
+  align-items: center;
+  background-color: var(--color-primary, #091f2f);
+  border-bottom: 4px solid var(--color-accent);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgb(0 0 0 / 6%));
+  box-sizing: border-box;
+  color: var(--text-inverse, #fff);
+  display: flex;
+  font-family: var(--font-heading);
+  height: var(--header-height, 64px);
+  justify-content: space-between;
+  padding: 0 var(--space-6, 24px);
+  position: sticky;
+  top: 0;
+  z-index: 800;
+}
+
+.app-header a {
+  color: var(--text-inverse, #fff);
+  text-decoration: none;
+  transition: opacity var(--transition-fast, 150ms ease-out);
+}
+
+.app-header a:hover {
+  opacity: 0.8;
+}
+
+.app-header-left {
+  align-items: center;
+  display: flex;
+}
+
+.app-header-logo-container {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3, 12px);
+}
+
+.app-header-logo-mark {
+  align-items: center;
+  background-color: transparent;
+  border-bottom: 4px solid currentColor;
+  color: var(--text-inverse, #fff);
+  display: flex;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  height: 38px;
+  justify-content: center;
+  width: 28px;
+}
+
+.app-header-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.app-header-city {
+  color: rgb(255 255 255 / 86%);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.app-header-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.app-header-center {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  padding: 0 var(--space-6, 24px);
+}
+
+/* ── Navigation ── */
+.app-header-nav {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: var(--space-1, 4px);
+  justify-content: center;
+}
+
+.app-header-nav-link {
+  align-items: center;
+  border-radius: 0;
+  color: rgb(255 255 255 / 70%);
+  display: flex;
+  font-size: var(--text-sm, 0.875rem);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: .04em;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  text-transform: uppercase;
+  position: relative;
+  text-decoration: none;
+  transition: all var(--transition-fast, 150ms ease-out);
+}
+
+.app-header-nav-link:hover {
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  opacity: 1;
+}
+
+.app-header-nav-link.active {
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+}
+
+.app-header-nav-link.active::after {
+  background: var(--color-accent);
+  bottom: -6px;
+  content: '';
+  height: 3px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 28px;
+}
+
+.app-header-nav-icon {
+  color: var(--color-blue);
+  font-family: var(--font-heading);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+
+.app-header-nav-label {
+  font-family: var(--font-heading);
+
+  /* S9.1: a label never wraps — at 1280px "Find repair help" wrapped
+     to three lines inside the 64px bar. The compaction rules below
+     make room for the full labels instead. */
+  white-space: nowrap;
+}
+
+/* S9.1: below 1400px the eyebrow word beside each label (START, LIST,
+   MAP…) goes, and the link padding tightens, so the five full labels
+   still fit on one line at 1280px. Below 1150px the "No account
+   needed" note and the PROTOTYPE badge go too — the note duplicates
+   the landing hero's "No sign-in. No account." line. */
+@media (width <= 1400px) {
+  .app-header-nav-icon {
+    display: none;
+  }
+
+  .app-header-nav-link {
+    padding: var(--space-3, 12px) var(--space-3, 12px);
+  }
+}
+
+@media (width <= 1150px) {
+  .app-header-account-free {
+    display: none;
+  }
+
+  .app-header-prototype-badge {
+    display: none;
+  }
+}
+
+.app-header-right {
+  align-items: center;
+  display: flex;
+  gap: var(--space-4, 16px);
+}
+
+.app-header-logo-link {
+  text-decoration: none;
+}
+
+.app-header-auth {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3, 12px);
+}
+
+.app-header-avatar {
+  align-items: center;
+  border-radius: 0;
+  color: white;
+  display: flex;
+  font-size: var(--text-sm, 14px);
+  font-weight: 600;
+  height: 32px;
+  justify-content: center;
+  width: 32px;
+}
+
+.app-header-username {
+  display: none;
+  font-size: var(--text-sm, 14px);
+  font-weight: 500;
+}
+
+@media (width >= 640px) {
+  .app-header-username {
+    display: inline;
+  }
+}
+
+.app-header-signout {
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 0;
+  color: var(--text-inverse, #fff);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs, 12px);
+  padding: var(--space-1, 4px) var(--space-3, 12px);
+  transition: background-color 0.2s;
+}
+
+.app-header-signout:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.app-header-signin {
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: var(--space-1, 4px) var(--space-3, 12px);
+}
+
+.app-header-signin:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.app-header-prototype-badge {
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 0;
+  color: rgb(255 255 255 / 60%);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: var(--space-1, 4px) var(--space-2, 8px);
+  text-transform: uppercase;
+}
+
+.app-header-account-free {
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+@media (width <= 768px) {
+  .app-header {
+    padding: 0 var(--space-4, 16px);
+  }
+
+  .app-header-city {
+    display: none;
+  }
+
+  .app-header-center {
+    display: none;
+  }
+
+  /* Show nav but icons only */
+  .app-header-nav {
+    gap: 0;
+  }
+
+  .app-header-nav-label {
+    display: none;
+  }
+
+  .app-header-nav-link {
+    padding: var(--space-2, 8px);
+  }
+
+  .app-header-prototype-badge {
+    display: none;
+  }
+
+  /* Five icon-only nav links plus the logo fill 390px; the
+     "No account needed" note would push the header 27px past the
+     viewport and clip, so it is hidden here (the landing page
+     states the same point in full). */
+  .app-header-account-free {
+    display: none;
+  }
+}

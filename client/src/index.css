@@ -1,7 +1,362 @@
-:root {
-  text-rendering: optimizeLegibility;
+@import url('./styles/variables.css');
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  text-rendering: optimizelegibility;
+}
+
+/* S10.1 (§20C): reduced motion turns off smooth scrolling and
+   animations — nothing moves unless the visitor asks for motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/* Remove default focus outline for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 body {
-  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: var(--text-hero);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-cta-hover);
+  text-decoration: underline;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+::placeholder {
+  color: var(--text-secondary); /* D1: the Fleet .txt-f placeholder #828282 was 3.84:1 on white */
+  opacity: 1;
+}
+
+/* D1: the Fleet library sets .txt-f placeholders to #828282, which beats the
+   bare ::placeholder rule above on specificity; this outranks it. */
+input.txt-f::placeholder,
+textarea.txt-f::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+button:not([aria-label]),
+.btn-primary {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Utility Classes ── */
+.visually-hidden {
+  border: 0;
+  clip-path: inset(0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.app-footer {
+  align-items: center;
+  background: #0c2639;
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-heading);
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  padding: 2rem clamp(1rem, 5vw, 4rem);
+}
+
+.app-footer strong {
+  font-size: .95rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.app-footer > div {
+  display: grid;
+  gap: .25rem;
+}
+
+.app-footer > div span {
+  display: block;
+}
+
+.app-footer span {
+  color: #d2d2d2;
+  font-family: var(--font-family);
+  font-size: .85rem;
+}
+
+/* The footer link is white, like the rest of the footer text: the
+   link blue (#1871bd) is 3.06:1 on the navy footer, below the 4.5:1
+   bar the D1 contrast gates check. */
+.app-footer a {
+  color: #fff;
+  font-weight: 700;
+}
+
+.app-footer a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ── Animations ── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(24 113 189 / 35%);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgb(24 113 189 / 0%);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgb(24 113 189 / 0%);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s var(--ease-out) both;
+}
+
+.animate-stagger {
+  animation: fade-up 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+
+/* ── Skeleton Loader ── */
+.skeleton {
+  animation: shimmer 1.6s infinite ease-in-out;
+  background: linear-gradient(90deg, #f2f2f2 25%, #e0e0e0 50%, #f2f2f2 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .skeleton {
+    animation: none;
+    background: #f2f2f2;
+  }
+
+  .animate-fade-up,
+  .animate-stagger {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Fleet bridge: keep the library's official components crisp inside the app
+   while retaining layout rules for the map and impact views. */
+.btn,
+.button {
+  border-radius: 0;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.btn:hover,
+.button:hover {
+  text-decoration: none;
+}
+
+.txt-f,
+.sel-f {
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--font-family);
+  min-height: 3rem;
+  width: 100%;
+}
+
+.txt-f:focus,
+.sel-f:focus {
+  border-color: var(--color-cta);
+  box-shadow: 0 0 0 2px rgb(24 113 189 / 18%);
+  outline: 0;
+}
+
+.sh {
+  border-color: var(--color-primary);
+}
+
+.sh-title {
+  font-family: var(--font-heading);
+  letter-spacing: .01em;
+}
+
+.app-header .btn {
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 38%);
+  font-size: .75rem;
+  padding: .5rem .75rem;
+}
+
+.app-header .btn:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.app-header .app-header-signin {
+  color: var(--text-inverse);
+}
+
+.category-grid.g {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.category-card.cd {
+  padding: 0;
+}
+
+.category-card.cd .cd-c {
+  padding: var(--space-6);
+}
+
+.category-card.cd:hover {
+  text-decoration: none;
+}
+
+.category-card.cd .cd-t {
+  color: var(--color-primary);
+}
+
+.category-card.cd:hover .cd-t,
+.category-card.cd:hover .category-desc {
+  color: var(--text-inverse);
+}
+
+.responsive-table {
+  font-family: var(--font-family);
+}
+
+@media (max-width: 767px) {
+  .category-grid.g {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
 }

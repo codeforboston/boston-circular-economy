@@ -1,0 +1,135 @@
+.map-legend {
+  backdrop-filter: blur(8px);
+  background: rgb(255 255 255 / 85%);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-md);
+  bottom: var(--space-6, 1.5rem);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%));
+  font-family: var(--font-family);
+  min-width: 180px;
+  overflow: hidden;
+  position: absolute;
+  right: var(--space-6, 1.5rem);
+  transition: all 0.3s ease;
+  z-index: 1000; /* Above map controls */
+}
+
+.map-legend.collapsed {
+  min-width: auto;
+}
+
+/* In-flow (S4.9): a normal block in the list or the sheet, not an
+   overlay — no absolute position, full width, no shadow. */
+.map-legend--in-flow {
+  bottom: auto;
+  box-shadow: none;
+  min-width: 0;
+  position: static;
+  right: auto;
+  width: 100%;
+  z-index: auto;
+}
+
+.map-legend-header {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  user-select: none;
+}
+
+.map-legend-title {
+  color: var(--color-text, #0f172a);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: 600;
+  margin: 0;
+}
+
+.map-legend-toggle {
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--color-text-secondary, #64748b);
+  cursor: pointer;
+  display: flex;
+  font-size: 1.25rem;
+  height: 20px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  width: 20px;
+}
+
+.map-legend-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  padding: 0 var(--space-4, 1rem) var(--space-4, 1rem);
+}
+
+.map-legend-item {
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  padding: var(--space-1, 0.25rem) 0;
+  text-align: left;
+  transition: opacity 0.2s;
+  width: 100%;
+}
+
+.map-legend-item:hover {
+  opacity: 0.8;
+}
+
+/* The active filter is marked, not dimmed: an outline and bold label,
+ * so the state is visible without colour alone (S4.7). */
+.map-legend-item.is-active {
+  outline: 2px solid var(--color-primary, #1871bd);
+  outline-offset: 1px;
+}
+
+.map-legend-item.is-active .map-legend-label {
+  font-weight: 700;
+}
+
+.map-legend-show-all {
+  background: none;
+  border: none;
+  color: var(--color-primary, #1871bd);
+  cursor: pointer;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 600;
+  padding: var(--space-1, 0.25rem) 0;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.map-legend-color {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%);
+  flex-shrink: 0;
+  height: 12px;
+  margin-right: var(--space-3, 0.75rem);
+  width: 12px;
+}
+
+.map-legend-label {
+  color: var(--color-text, #0f172a);
+  flex: 1;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 500;
+}
+
+/* The count text is #475569 on #f1f5f9, 6.92:1; the old #64748b was
+   4.34:1 and failed the 4.5:1 text rule (S4.7). */
+.map-legend-count {
+  background-color: var(--color-surface-hover, #f1f5f9);
+  border-radius: var(--radius-pill, 9999px);
+  color: #475569;
+  font-size: var(--text-xs, 0.75rem);
+  margin-left: var(--space-2, 0.5rem);
+  padding: 2px 6px;
+}

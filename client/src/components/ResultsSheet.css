@@ -1,0 +1,163 @@
+/* The results sheet (S4.9, decision 47, component-system §20A): a card
+   that sits over the map background in MAP view. White surface, shadow
+   (0 -4px 16px, Charles Blue at 20%), square corners, no scrim — the
+   map stays visible behind it. The sheet is absolutely positioned at
+   the bottom of the map area, so it can never cover the header or the
+   LIST / MAP switch above the map. */
+.results-sheet {
+  background: #fff;
+  border-radius: 0;
+  bottom: 0;
+  box-shadow: 0 -4px 16px rgb(9 31 47 / 20%);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 50%;
+  left: 0;
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+  transition: height 200ms ease;
+  z-index: 1200;
+}
+
+.results-sheet--peek {
+  height: 144px;
+}
+
+.results-sheet--half {
+  height: 50%;
+}
+
+.results-sheet--full {
+  height: 88%;
+}
+
+.results-sheet--dragging {
+  transition: none;
+}
+
+.results-sheet__header {
+  cursor: grab;
+  flex-shrink: 0;
+  padding: 8px 16px 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.results-sheet__header:active {
+  cursor: grabbing;
+}
+
+/* Grab handle: 36px wide, 4px tall, centred, 8px from the top edge. */
+.results-sheet__handle {
+  background: #828282;
+  border-radius: 2px;
+  height: 4px;
+  margin: 0 auto 8px;
+  width: 36px;
+}
+
+.results-sheet__title-row {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+/* Count line: body text #58585b (7.09:1 on white). The redesign's
+   muted #828282 is 3.85:1 and fails the 4.5:1 text rule, so the count
+   keeps the muted look in body text instead — provisional. */
+.results-sheet__count {
+  color: var(--text-secondary, #58585b);
+  flex: 1;
+  font-family: var(--font-family);
+  font-size: var(--text-base, 1rem);
+  font-weight: 600;
+  margin: 0;
+  min-height: 48px;
+  outline: none;
+}
+
+.results-sheet__close {
+  align-items: center;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md, 8px);
+  color: var(--text-secondary, #58585b);
+  cursor: pointer;
+  display: flex;
+  flex-shrink: 0;
+  font-size: 28px;
+  height: 48px;
+  justify-content: center;
+  line-height: 1;
+  width: 48px;
+}
+
+.results-sheet__close:hover {
+  border-color: var(--color-border, #e2e8f0);
+}
+
+.results-sheet__close:focus-visible,
+.results-sheet__height-button:focus-visible,
+.results-sheet__foot-button:focus-visible {
+  outline: 3px solid var(--color-focus-ring, #fcb61a);
+  outline-offset: 2px;
+}
+
+/* Height buttons: every height reachable by button as well as drag.
+   The redesign's foot buttons alone cannot reach half by button, so
+   this three-way control is the keyboard path to every height. */
+.results-sheet__heights {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.results-sheet__height-button {
+  background: #fff;
+  border: 2px solid var(--color-cta, #1871bd);
+  border-radius: var(--radius-md, 8px);
+  color: var(--color-cta, #1871bd);
+  cursor: pointer;
+  flex: 1;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: 700;
+  min-height: 40px;
+}
+
+.results-sheet__height-button[aria-pressed='true'] {
+  background: var(--color-primary, #091f2f);
+  border-color: var(--color-primary, #091f2f);
+  color: #fff;
+}
+
+/* The list scrolls inside the sheet; the sheet itself stays put. */
+.results-sheet__content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 16px;
+}
+
+/* Foot buttons (§20A "See all places" / "Show less"), one row, shown
+   above peek only — at peek the height buttons are the way up. */
+.results-sheet__foot {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 8px 16px 16px;
+}
+
+.results-sheet__foot-button {
+  flex: 1;
+  margin-top: 0;
+  min-height: 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results-sheet {
+    transition: none;
+  }
+}

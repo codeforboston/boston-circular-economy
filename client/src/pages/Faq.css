@@ -1,0 +1,98 @@
+/* FAQ page (decision 76): the landing's FAQ, moved word for word. */
+
+.faq-page {
+  margin: 0 auto;
+  max-width: 850px;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.faq-page__back {
+  align-items: center;
+  color: var(--color-primary);
+  display: inline-flex;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.faq-page__back:focus-visible {
+  outline: 3px solid #1871bd;
+  outline-offset: 2px;
+}
+
+.faq-page h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: 1.5rem;
+  text-transform: none;
+}
+
+.faq-page__item {
+  border-top: 1px solid var(--border-color);
+  padding: 1.25rem 0;
+}
+
+.faq-page__item:last-child {
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* S12.1: the question is plain text in a button, not a <summary> —
+   the label paints by the normal text path in every engine. The
+   triangle is drawn here, by CSS, so the row does not depend on the
+   browser's own disclosure marker either. The selector carries
+   `.faq-page button` because the global `button:not([aria-label])`
+   rule (0,1,1) would otherwise beat a lone class and uppercase the
+   question. */
+.faq-page button.faq-page__question {
+  align-items: flex-start;
+  background: none;
+  border: 0;
+  color: var(--color-primary);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  gap: 0.6rem;
+  line-height: 1.65;
+  /* The global button rule uppercases buttons; a question is a
+     sentence, not a call to action, so it keeps its own case and
+     spacing, as the <summary> before it did. */
+  letter-spacing: normal;
+  min-height: 48px;
+  padding: 0;
+  text-align: left;
+  text-transform: none;
+  width: 100%;
+}
+
+.faq-page button.faq-page__question:focus-visible {
+  outline: 3px solid #1871bd;
+  outline-offset: 2px;
+}
+
+.faq-page__question-text {
+  flex: 1;
+}
+
+.faq-page__triangle {
+  border-bottom: 0.35rem solid transparent;
+  border-left: 0.55rem solid var(--color-primary);
+  border-top: 0.35rem solid transparent;
+  flex: none;
+  height: 0;
+  /* Centres the 0.7rem triangle on the first line (1.1rem at 1.65
+     line-height is a 1.815rem line box). */
+  margin-top: 0.55rem;
+  width: 0;
+}
+
+.faq-page__question[aria-expanded='true'] .faq-page__triangle {
+  transform: rotate(90deg);
+}
+
+.faq-page__answer p {
+  margin-top: 1rem;
+  max-width: 65ch;
+}

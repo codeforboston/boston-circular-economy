@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-primary: #091f2f;
+  --color-primary-light: #0c2639;
+  --color-primary-dark: #061622;
+  --color-accent: #fb4d42;
+  --color-accent-hover: #d93c35;
+  --color-cta: #1871bd;
+  --color-cta-hover: #125b99;
+  --color-link: #1871bd;
+  --color-green: #3f6f5a;
+  --color-green-light: #e5eee9;
+  --color-green-dark: #2e5543;
+  --color-teal: #45789c;
+  --color-blue: #51acff;
+  --color-purple: #45789c;
+  --color-purple-light: #d9e6ef;
+
+  --mbta-red: #da291c;
+  --mbta-green: #00843d;
+  --mbta-orange: #ed8b00;
+  --mbta-blue: #003da5;
+  --mbta-silver: #7c878e;
+  --mbta-commuter: #80276c;
+  --mbta-bus: #ffc72c;
+
+  --bg-primary: #fff;
+  --bg-secondary: #f2f2f2;
+  --bg-warm: #f2f2f2;
+  --bg-card: #fff;
+  --bg-hover: #e0e0e0;
+  --text-primary: #091f2f;
+  --text-secondary: #58585b;
+  --text-muted: #3a6a8c; /* D1: #45789c was 4.24:1 on #f2f2f2; #3a6a8c is 5.18:1 there */
+  --text-inverse: #fff;
+  --border-color: #d2d2d2;
+  --border-light: #e0e0e0;
+  --color-surface: #fff;
+  --color-surface-hover: #f2f2f2;
+  --color-background: #f2f2f2;
+  --color-text: #091f2f;
+  --color-text-secondary: #58585b;
+  --color-border: #d2d2d2;
+  --color-error: #b42318;
+  --warning-bg: #fff1f0;
+  --warning-text: #8f1d18;
+  --warning-border: #fb4d42;
+  --sdg-11: #45789c;
+  --sdg-12: #58585b;
+  --sdg-13: #3f6f5a;
+
+  --font-family: 'Lora', Georgia, serif;
+  --font-heading: 'Montserrat', Arial, sans-serif;
+  --font-mono: 'Montserrat', Arial, sans-serif;
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-hero: 2.8rem;
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+  --space-12: 3rem; --space-16: 4rem;
+  --shadow-sm: 0 1px 2px rgb(9 31 47 / 8%);
+  --shadow-md: 0 3px 8px rgb(9 31 47 / 12%);
+  --shadow-lg: 0 8px 20px rgb(9 31 47 / 14%);
+  --shadow-glass: var(--shadow-md);
+  --shadow-hover: var(--shadow-lg);
+  --header-height: 72px;
+  --sidebar-width: 420px;
+  --content-max-width: 1200px;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-pill: 0;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.16, 1, .3, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 250ms var(--ease-out);
+  --transition-slow: 400ms var(--ease-out);
+}
+
+/* No dark mode: the redesign package defines light-mode Fleet colors only.
+   A half-built dark theme (variables flipped, hardcoded light backgrounds
+   left in place) made FAQ answers unreadable in dark mode (D1, iteration 11).
+   Do not add a prefers-color-scheme: dark block here until a real dark
+   theme exists as its own story. */

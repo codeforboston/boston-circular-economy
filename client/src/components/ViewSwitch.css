@@ -1,0 +1,37 @@
+/* The LIST / MAP switch (S4.9, decision 47, UI §3): two buttons side
+   by side, each 56px high. Selected: Charles Blue fill, white text.
+   Unselected: white, 2px blue border, blue text. */
+.view-switch {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.view-switch__button {
+  background: #fff;
+  border: 2px solid var(--color-cta, #1871bd);
+  border-radius: var(--radius-md, 8px);
+  color: var(--color-cta, #1871bd);
+  cursor: pointer;
+  flex: 1;
+  font-family: var(--font-heading);
+  font-size: var(--text-base, 1rem);
+  font-weight: 700;
+  min-height: 56px;
+  text-transform: uppercase;
+}
+
+.view-switch__button[aria-checked='true'] {
+  background: var(--color-primary, #091f2f);
+  border-color: var(--color-primary, #091f2f);
+  color: #fff;
+  /* S10.1: selected is never fill alone — fill plus an underline. */
+  text-decoration: underline;
+}
+
+.view-switch__button:focus-visible {
+  /* S10.1 focus Option B: yellow halo plus navy outer ring, halo never alone. */
+  box-shadow: 0 0 0 3px #fcb61a;
+  outline: 2px solid #091f2f;
+  outline-offset: 5px;
+}

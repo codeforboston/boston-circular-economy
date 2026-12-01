@@ -1,0 +1,1336 @@
+.decision-shell {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  min-height: 100dvh;
+  /* Clips horizontal overflow page-wide (S4.9): the results map
+     breaks out to the full viewport width, which is 100vw — wider
+     than the visible area while a vertical scrollbar is present.
+     The clip must live here, not on the main: clipping on the main
+     would cut the broken-out map (and the sheet over it) back to the
+     main's centred column, hiding the sheet's edges on desktop. */
+  overflow-x: clip;
+}
+
+.decision-shell * {
+  box-sizing: border-box;
+}
+
+.decision-main {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: var(--space-8) var(--space-5) var(--space-16);
+}
+
+.decision-main--wide {
+  max-width: 1040px;
+}
+
+/* S10.4: a page that carries the sticky action bar (§11) clears it —
+   bar height (72px) plus the safe-area inset plus 16px — so the last
+   line of content never hides behind the bar. The footer's own
+   clearance lives in StickyActionBar.css. */
+.decision-main--has-bar {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px) + 16px);
+}
+
+.decision-utility {
+  border-bottom: 1px solid var(--border-color);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+}
+
+.decision-utility__inner {
+  align-items: center;
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1040px;
+  padding: var(--space-3) var(--space-5);
+}
+
+.decision-back,
+.decision-text-button {
+  color: var(--color-link);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.decision-back:hover,
+.decision-text-button:hover {
+  color: var(--color-cta-hover);
+}
+
+.decision-back[disabled],
+.decision-text-button[disabled] {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.decision-progress {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--space-4) var(--space-5);
+}
+
+.decision-progress__inner {
+  margin: 0 auto;
+  max-width: 1040px;
+}
+
+.decision-progress__label {
+  color: var(--color-primary);
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+}
+
+.decision-progress__track {
+  background: var(--border-color);
+  height: 8px;
+  width: 100%;
+}
+
+.decision-progress__value {
+  background: var(--color-cta);
+  height: 100%;
+  transition: width var(--transition-base);
+}
+
+.decision-kicker {
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-3);
+  text-transform: uppercase;
+}
+
+.decision-title {
+  margin-bottom: var(--space-4);
+  max-width: 23ch;
+}
+
+.decision-intro {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  margin-bottom: var(--space-8);
+  max-width: 60ch;
+}
+
+.decision-help {
+  border-left: 4px solid var(--color-teal);
+  margin: var(--space-6) 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.decision-help strong {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+}
+
+.decision-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.decision-button {
+  background: var(--color-cta);
+  border: 2px solid var(--color-cta);
+  color: var(--text-inverse);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  text-transform: uppercase;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.decision-button:hover {
+  background: var(--color-cta-hover);
+  border-color: var(--color-cta-hover);
+}
+
+.decision-button:disabled {
+  background: var(--text-muted);
+  border-color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* The #87 links are TanStack Router links styled as buttons, so an
+   anchor carrying the button class needs the button's box, not inline
+   text layout. */
+a.decision-button {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.decision-button--secondary {
+  background: transparent;
+  color: var(--color-cta);
+}
+
+.decision-button--secondary:hover {
+  background: var(--bg-secondary);
+  color: var(--color-cta-hover);
+}
+
+/* SHOW MORE on /search (S1.3): full width, 56px high, secondary style. */
+.decision-show-more {
+  margin-top: var(--space-5);
+  min-height: 56px;
+  width: 100%;
+}
+
+/* The #87 decide link section on /decide (S2.4): router links straight
+   to the reuse, recycle, repair, and join pages, below the goal step.
+   The cards are links, not buttons, but they are the visible way in,
+   so they read as cards with a title and a plain-words line each. */
+.decision-links {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.decision-links__inner {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: var(--space-8) var(--space-5) var(--space-16);
+}
+
+.decision-links__inner h2 {
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  margin-bottom: var(--space-3);
+}
+
+.decision-links__inner p {
+  line-height: 1.6;
+  margin-bottom: var(--space-6);
+  max-width: 60ch;
+}
+
+.decision-links ul {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.decision-link-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  text-decoration: none;
+}
+
+.decision-link-card:hover {
+  background: var(--bg-secondary);
+  border-color: var(--color-teal);
+}
+
+.decision-link-card strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+}
+
+.decision-link-card span {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.choice-list {
+  border: 0;
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+/* The #85 service-type fields on /decide/service-type (S2.2): the two
+   radio groups sit above the item editor, each with a visible label. */
+.decision-service-type-fields {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.decision-field-label {
+  font-weight: 700;
+  margin: 0;
+}
+
+.decision-service-type-fields .choice-list {
+  margin-bottom: var(--space-2);
+}
+
+/* The #86 repair fields on /decide/repair (S2.3): the repair-mode radio
+   group sits above the priority cards and the distance select below
+   them, each with a visible label. The distance select mirrors the
+   travel step's field. */
+.decision-repair-fields {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-2);
+}
+
+.decision-repair-fields .choice-list {
+  margin-bottom: var(--space-2);
+}
+
+.decision-repair-distance {
+  color: var(--color-primary);
+  display: grid;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  gap: var(--space-2);
+}
+
+.decision-repair-distance select {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  font: inherit;
+  min-height: 50px;
+  padding: var(--space-3);
+  width: 100%;
+}
+
+.decision-repair-distance select:focus {
+  border-color: var(--color-cta);
+  outline: 3px solid rgb(24 113 189 / 20%);
+}
+
+.choice-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 28px 1fr;
+  padding: var(--space-5);
+  text-align: left;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+  width: 100%;
+}
+
+.choice-card:hover {
+  background: var(--bg-secondary);
+  border-color: var(--color-teal);
+}
+
+.choice-card:has(input:focus-visible) {
+  outline: 3px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+.choice-card > input {
+  height: 1px;
+  opacity: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.choice-card:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.choice-card--selected {
+  background: var(--color-purple-light);
+  border-color: var(--color-primary);
+}
+
+.choice-card__control {
+  align-items: center;
+  border: 2px solid var(--text-secondary);
+  border-radius: 50%;
+  display: flex;
+  height: 24px;
+  justify-content: center;
+  margin-top: 2px;
+  width: 24px;
+}
+
+.choice-card--checkbox .choice-card__control {
+  border-radius: 0;
+}
+
+.choice-card--selected .choice-card__control {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.choice-card__mark {
+  border: solid var(--text-inverse);
+  border-width: 0 2px 2px 0;
+  height: 10px;
+  transform: rotate(45deg) translateY(-1px);
+  width: 5px;
+}
+
+.choice-card__title {
+  color: var(--color-primary);
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: var(--space-1);
+  text-transform: none;
+}
+
+.choice-card__description {
+  display: block;
+  line-height: 1.55;
+}
+
+.choice-card__hint {
+  color: var(--text-muted);
+  display: block;
+  font-size: var(--text-sm);
+  margin-top: var(--space-2);
+}
+
+.decision-section-heading {
+  border-bottom: 3px solid var(--color-primary);
+  margin: var(--space-10) 0 var(--space-4);
+  padding-bottom: var(--space-2);
+}
+
+.result-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: var(--space-5);
+}
+
+.result-card__type {
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.result-card__title {
+  font-size: var(--text-xl);
+  margin: var(--space-1) 0 var(--space-2);
+  text-transform: none;
+}
+
+.result-card__summary {
+  line-height: 1.55;
+}
+
+.result-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.result-card__fact {
+  border-left: 2px solid var(--color-teal);
+  font-size: var(--text-sm);
+  padding-left: var(--space-2);
+}
+
+.result-card__action {
+  align-self: center;
+  white-space: nowrap;
+}
+
+/* Selected card, set when the card is picked in the list or its marker
+   is tapped on the map (S4.4). Same shape as the Explore card highlight:
+   a plain border and left edge, no new colour, so contrast is unchanged. */
+.result-card.is-selected {
+  border-color: var(--color-primary);
+  border-left: 4px solid var(--color-primary);
+  padding-left: calc(var(--space-5) - 3px); /* keep the text still */
+}
+
+.result-card--clickable {
+  cursor: pointer;
+}
+
+.result-card__actions {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.option-detail {
+  max-width: 860px;
+}
+
+.option-detail__hero {
+  border-bottom: 5px solid var(--color-accent);
+  padding-bottom: var(--space-6);
+}
+
+.option-detail__title {
+  font-size: clamp(var(--text-3xl), 5vw, var(--text-hero));
+  margin: var(--space-2) 0 var(--space-4);
+  text-transform: none;
+}
+
+.option-detail__address {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
+}
+
+.option-detail__grid {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.52fr);
+  margin-top: var(--space-8);
+}
+
+.option-detail__panel {
+  background: var(--bg-secondary);
+  border-top: 4px solid var(--color-primary);
+  padding: var(--space-5);
+}
+
+.option-detail__panel h2 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+}
+
+.option-detail__facts {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+
+.option-detail__facts li {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--space-3);
+}
+
+.option-detail__facts strong {
+  color: var(--color-primary);
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+}
+
+.detail-content h2 {
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.detail-content p + p {
+  margin-top: var(--space-4);
+}
+
+.decision-empty {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.decision-empty h2 {
+  margin-bottom: var(--space-3);
+}
+
+.decision-error-summary {
+  background: var(--warning-bg);
+  border: 2px solid var(--warning-border);
+  color: var(--warning-text);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+}
+
+.decision-error-summary ul {
+  margin: var(--space-2) 0 0 var(--space-5);
+}
+
+.decision-actions--centered {
+  justify-content: center;
+}
+
+.item-editor-list {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.item-editor {
+  border: 1px solid var(--border-color);
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.item-editor legend {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  padding-inline: var(--space-2);
+}
+
+.item-editor label,
+.travel-fields label,
+.result-controls label {
+  color: var(--color-primary);
+  display: grid;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  gap: var(--space-2);
+}
+
+.item-editor label > span {
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.item-editor input,
+.item-editor select,
+.travel-fields input,
+.travel-fields select,
+.result-controls select {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  font: inherit;
+  min-height: 50px;
+  padding: var(--space-3);
+  width: 100%;
+}
+
+.item-editor input:focus,
+.item-editor select:focus,
+.travel-fields input:focus,
+.travel-fields select:focus,
+.result-controls select:focus {
+  border-color: var(--color-cta);
+  outline: 3px solid rgb(24 113 189 / 20%);
+}
+
+.item-editor__optional {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr 1fr;
+}
+
+.recommendation-primary {
+  background: var(--color-green-light);
+  border-left: 6px solid var(--color-green);
+  padding: var(--space-6);
+}
+
+.recommendation-primary h2,
+.recommendation-alternatives h2,
+.travel-section h2 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-3);
+  text-transform: none;
+}
+
+.recommendation-alternatives {
+  margin-top: var(--space-8);
+}
+
+.recommendation-alternatives ul {
+  display: grid;
+  gap: var(--space-4);
+  margin-left: var(--space-5);
+}
+
+.travel-section {
+  margin-bottom: var(--space-8);
+}
+
+.travel-fields {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.decision-field-help {
+  border-left: 3px solid var(--color-teal);
+  font-size: var(--text-sm);
+  margin-top: calc(-1 * var(--space-3));
+  padding-left: var(--space-3);
+}
+
+.preview-notice {
+  background: #e5eef5;
+  border-left: 5px solid var(--color-cta);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+}
+
+/* S5.4: the uncategorised-item warning — same notice shape as
+ * .preview-notice, so it reads as part of the results, not as an
+ * error. It says the results are unfiltered and acceptance is not
+ * confirmed, so no provider is presented as a match for the item. */
+.acceptance-warning {
+  background: #e5eef5;
+  border-left: 5px solid var(--color-cta);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+}
+
+.result-controls {
+  align-items: end;
+  border-block: 1px solid var(--border-color);
+  display: flex;
+  gap: var(--space-5);
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+  padding: var(--space-5) 0;
+}
+
+.result-controls h2 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+  text-transform: none;
+}
+
+.result-controls select {
+  min-width: 240px;
+}
+
+.decision-loading {
+  background: var(--bg-secondary);
+  border-left: 5px solid var(--color-cta);
+  font-size: var(--text-lg);
+  padding: var(--space-8);
+}
+
+.result-group-empty {
+  border-bottom: 1px solid var(--border-color);
+  margin-top: var(--space-8);
+  padding-bottom: var(--space-5);
+}
+
+.result-group-empty h2 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+  text-transform: none;
+}
+
+/* S5.1: the reuse-ways list — the eight ways, with honest counts.
+ * Same plain section shape as .result-group-empty, so it reads as
+ * part of the results, not as a notice. */
+.reuse-coverage {
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+}
+
+.reuse-coverage h2 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+  text-transform: none;
+}
+
+.reuse-coverage ul {
+  list-style: disc;
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-6);
+}
+
+.reuse-coverage li {
+  margin-bottom: var(--space-1);
+}
+
+/* S5.2: the recycling coverage section — same shape as the reuse
+ * coverage above, so the two journeys read as one pattern. */
+.recycle-coverage {
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+}
+
+.recycle-coverage h2 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+  text-transform: none;
+}
+
+.recycle-coverage ul {
+  list-style: disc;
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-6);
+}
+
+.recycle-coverage li {
+  margin-bottom: var(--space-1);
+}
+
+.recycle-coverage .decision-actions {
+  margin-top: var(--space-4);
+}
+
+/* S5.3: the ways-to-take-part list on /decide/join — one row per way,
+ * each with a plain status line and its nearest real action. Same
+ * plain section shape as the reuse/recycle coverage sections. */
+.join-ways {
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+}
+
+.join-ways h2 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-4);
+  text-transform: none;
+}
+
+.join-ways ul {
+  display: grid;
+  gap: var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.join-ways h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-1);
+}
+
+.join-ways p {
+  line-height: 1.6;
+  margin-bottom: var(--space-1);
+  max-width: 60ch;
+}
+
+.join-ways p:last-child {
+  margin-bottom: 0;
+}
+
+.option-actions {
+  margin-top: 0;
+}
+
+.option-actions .decision-button {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.detail-unknown {
+  background: var(--bg-secondary);
+  border-left: 3px solid var(--color-teal);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+}
+
+.registration-form,
+.registration-confirmation {
+  border-top: 1px solid var(--border-color);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+}
+
+.registration-form h2,
+.registration-confirmation h2 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-3);
+  text-transform: none;
+}
+
+.registration-fields {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.registration-fields label {
+  color: var(--color-primary);
+  display: grid;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  gap: var(--space-2);
+}
+
+.registration-fields input {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  font: inherit;
+  min-height: 50px;
+  padding: var(--space-3);
+  width: 100%;
+}
+
+.registration-fields input:focus {
+  border-color: var(--color-cta);
+  outline: 3px solid rgb(24 113 189 / 20%);
+}
+
+.registration-fields input[aria-invalid='true'] {
+  border-color: var(--warning-border);
+}
+
+.registration-field-error {
+  color: var(--warning-text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.registration-confirmation {
+  background: var(--color-green-light);
+  border-left: 6px solid var(--color-green);
+  border-top: none;
+  padding: var(--space-6);
+}
+
+.registration-record {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.registration-record div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.registration-record dt {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.registration-record dd {
+  margin: 0;
+}
+
+@media (width <= 640px) {
+  .decision-main {
+    padding: var(--space-6) var(--space-4) var(--space-12);
+  }
+
+  .decision-utility__inner {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .decision-title {
+    font-size: var(--text-3xl);
+  }
+
+  .result-card,
+  .option-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-card__action {
+    justify-self: start;
+  }
+
+  .decision-progress {
+    padding-inline: var(--space-4);
+  }
+
+  .item-editor__optional {
+    grid-template-columns: 1fr;
+  }
+
+  .result-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .result-controls select {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decision-progress__value,
+  .choice-card,
+  .decision-button {
+    transition: none;
+  }
+}
+
+/* Repair request / intake form (S3.4): three steps — Your item, About
+   you, Agreement — then a preview note with Copy / Edit / Print.
+   The sticky bottom action bar from the redesign is not built here:
+   the form uses the same in-content primary buttons as the decide
+   steps, so the bar is a later story, not a second button pattern. */
+.repair-progress {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.repair-progress-bar {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.repair-progress-bar span {
+  background: var(--bg-secondary);
+  flex: 1;
+  height: 8px;
+}
+
+.repair-progress-bar .repair-progress-segment--filled {
+  background: var(--color-cta);
+}
+
+.repair-form-fields {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.repair-form-fields label {
+  color: var(--color-primary);
+  display: grid;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  gap: var(--space-2);
+}
+
+/* The sizing below is for text-like fields only. Radio and checkbox
+   inputs must keep their own size: the "Have you tried" radios on
+   step 1 are ChoiceCards, whose inputs are 1px, invisible, and
+   absolutely placed — a width of 100% on an absolutely placed input
+   measures against the viewport, so the radios came out 1280px wide
+   at desktop width and pushed the page that far past its right edge
+   (S9.1). */
+.repair-form-fields input:not([type='radio'], [type='checkbox']),
+.repair-form-fields textarea,
+.repair-form-fields select {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  font: inherit;
+  min-height: 50px;
+  padding: var(--space-3);
+  width: 100%;
+}
+
+.repair-form-fields textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.repair-form-fields input:focus,
+.repair-form-fields textarea:focus,
+.repair-form-fields select:focus {
+  border-color: var(--color-cta);
+  outline: 3px solid rgb(24 113 189 / 20%);
+}
+
+.repair-tried {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.repair-tried legend {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.repair-more {
+  border: 1px solid var(--border-color);
+  padding: var(--space-4);
+}
+
+.repair-more summary {
+  color: var(--color-primary);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  min-height: 48px;
+}
+
+.repair-more label {
+  margin-top: var(--space-4);
+}
+
+.repair-checkbox {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  min-height: 48px;
+}
+
+.repair-checkbox input {
+  height: 24px;
+  width: 24px;
+}
+
+.repair-checkbox--error {
+  border: 2px solid var(--warning-border);
+  background: var(--warning-bg);
+  padding: var(--space-2);
+}
+
+.repair-note {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  margin-bottom: var(--space-5);
+  padding: var(--space-5);
+}
+
+.repair-note pre {
+  font-family: var(--font-family);
+  font-size: var(--text-base);
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.repair-note-actions {
+  flex-wrap: wrap;
+}
+
+@media print {
+  .repair-note {
+    border: none;
+    padding: 0;
+  }
+}
+
+/* S4.9 — MAP view (decision 47): the map is the background of the
+   whole results screen, with the results sheet over it. In MAP view
+   the main loses its bottom padding (the map fills to the viewport
+   bottom). Horizontal overflow from the full-bleed map is clipped
+   on the shell (above), never on the main. */
+.decision-main--mapview {
+  padding-bottom: 0;
+}
+
+.results-mapview {
+  margin-top: var(--space-5);
+}
+
+/* The map area breaks out of the centred main to the full viewport
+   width, and its height is set from JavaScript (viewport less the
+   header, utility bar, and switch), so the sheet over it can never
+   cover the header. The fallback height covers the first paint
+   before the measurement lands. */
+.results-mapview__map {
+  height: calc(100dvh - 240px);
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  position: relative;
+  width: 100vw;
+}
+
+/* Two classes beat `.map-view-wrapper`'s own 400px min-height, so the
+   map fills the measured area instead of forcing its own height. */
+.results-mapview__map .results-mapview__canvas {
+  height: 100%;
+  min-height: 0;
+}
+
+/* S9.1 — Desktop (wider than 768px; page-redesigns.md "Desktop"): in
+   MAP view there is no draggable sheet — the list is a column and the
+   map is a column, side by side. The sheet is a mobile pattern for a
+   390px screen; a desktop screen has room for both. The map column
+   sticks while the list scrolls, and the split main is wider than the
+   1040px single-column main so the two columns both have room. */
+@media (width >= 769px) {
+  .decision-main--split {
+    max-width: 1280px;
+  }
+
+  .results-desktop-split {
+    align-items: start;
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    margin-top: var(--space-5);
+  }
+
+  .results-desktop-split__list {
+    min-width: 0;
+
+    /* S11.4, plan §7: the map is first in DOM order, so the list
+       takes order 1 to keep its place on the left visually. */
+    order: 1;
+  }
+
+  .results-desktop-split__map {
+    height: calc(100dvh - 140px);
+    min-height: 480px;
+
+    /* S11.4: second visually, first in DOM order (see above). */
+    order: 2;
+    position: sticky;
+    top: 16px;
+  }
+
+  .results-desktop-split__map .results-mapview__canvas {
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* Choice cards that stack on mobile sit two across on desktop,
+     where they fit. The tap target stays at least 48px high. */
+  .choice-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .decision-links ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Skip link (S4.6): hidden until focused, then a Fleet-yellow bar —
+   the map holds the markers before the sheet in Tab order, and this
+   is the short path past them to the results list. */
+.skip-to-list-link {
+  background: #fcb61a;
+  color: #091f2f;
+  font-weight: 700;
+  left: 0;
+  padding: 12px 16px;
+  position: fixed;
+  text-decoration: none;
+  top: -60px;
+  z-index: 900;
+}
+
+.skip-to-list-link:focus-visible {
+  color: #091f2f;
+  outline: 3px solid #091f2f;
+  outline-offset: -3px;
+  top: 0;
+}
+
+/* Summary line (decision 47): the search repeated back in one
+   sentence, with an Edit search link beside it. */
+.result-summary-line {
+  color: var(--text-secondary, #58585b);
+  font-family: var(--font-family);
+  font-size: var(--text-lg, 1.125rem);
+  margin: var(--space-5) 0 0;
+}
+
+.result-summary-edit {
+  min-height: 48px;
+}
+
+/* Count line: body text #58585b (7.09:1 on white). The redesign's
+   muted #828282 is 3.85:1 and fails the 4.5:1 text rule — provisional. */
+.result-count-line {
+  color: var(--text-secondary, #58585b);
+  font-family: var(--font-family);
+  font-size: var(--text-base, 1rem);
+  font-weight: 600;
+  margin: var(--space-4) 0;
+}
+
+/* Chip row (decision 47, UI §22): one horizontal row, sideways
+   scrollable, never two rows. The chips navigate the sections — ALL
+   returns to the top, FREE / PAID jump to their heading — they add
+   no filter. Unselected: white with a 2px blue border and blue text
+   (#1871bd on white, 4.6:1); selected: Charles Blue fill, white text.
+   A chip with no providers in its section is disabled, not dead. */
+.result-chips {
+  display: flex;
+  gap: 8px;
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.result-chip {
+  background: #fff;
+  border: 2px solid var(--color-cta, #1871bd);
+  border-radius: var(--radius-pill, 9999px);
+  color: var(--color-cta, #1871bd);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: 700;
+  min-height: 44px;
+  padding: 8px 18px;
+  text-transform: uppercase;
+}
+
+.result-chip[aria-pressed='true'] {
+  background: var(--color-primary, #091f2f);
+  border-color: var(--color-primary, #091f2f);
+  color: #fff;
+  /* S10.1: selected is never fill alone — fill plus an underline. */
+  text-decoration: underline;
+}
+
+.result-chip:disabled {
+  border-color: var(--color-border, #e2e8f0);
+  color: var(--text-secondary, #58585b);
+  cursor: default;
+  opacity: 0.6;
+}
+
+.result-chip:focus-visible {
+  /* S10.1 focus Option B: yellow halo plus navy outer ring, halo never alone. */
+  box-shadow: 0 0 0 3px #fcb61a;
+  outline: 2px solid #091f2f;
+  outline-offset: 5px;
+}
+
+/* The legend sits in the list flow (S4.9), under the chip row, in
+   both views — inside the sheet in MAP view, in the page in LIST. */
+.result-chips + .map-legend--in-flow {
+  margin-bottom: var(--space-5);
+}

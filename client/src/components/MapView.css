@@ -1,0 +1,299 @@
+.map-view-wrapper {
+  background-color: var(--color-surface, #fff);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 5%));
+  height: 100%;
+  min-height: 400px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.map-view-container {
+  height: 100%;
+  width: 100%;
+  z-index: 1; /* Keep map below popovers */
+}
+
+.map-view-shimmer {
+  align-items: center;
+  animation: map-shimmer 1.5s infinite;
+  background: linear-gradient(
+    90deg,
+    var(--color-background) 0%,
+    var(--color-surface-hover) 50%,
+    var(--color-background) 100%
+  );
+  background-size: 200% 100%;
+  color: var(--color-text-secondary, #64748b);
+  display: flex;
+  font-family: var(--font-family);
+  font-weight: 500;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+  z-index: 2;
+}
+
+/* A map failure (S4.8) fills the map area with words, not an empty
+   map: a red title, plain-words body in body text, and a retry
+   button. The title is Fleet error red on white (5.6:1); the body is
+   body text on white (7.09:1). */
+.map-view-error {
+  align-items: center;
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary, #58585b);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+  gap: var(--space-3, 0.75rem);
+  inset: 0;
+  justify-content: center;
+  padding: var(--space-4, 1rem);
+  position: absolute;
+  text-align: center;
+  z-index: 2;
+}
+
+.map-view-error-title {
+  color: var(--color-error);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: 0;
+}
+
+.map-view-error p:not(.map-view-error-title) {
+  margin: 0;
+}
+
+/* Tile failure (S4.8) is a strip across the top of the map, not a
+   full cover: the markers underneath still work, and the strip's
+   solid white background keeps its text readable over the grey
+   tile background. Same title, body, and button as the full error. */
+.map-view-notice {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-sizing: border-box;
+  color: var(--color-text-secondary, #58585b);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+  gap: var(--space-2, 0.5rem);
+  left: 0;
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  position: absolute;
+  right: 0;
+  text-align: left;
+  top: 0;
+  z-index: 3;
+}
+
+.map-view-notice-title {
+  color: var(--color-error);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+  margin: 0;
+}
+
+.map-view-notice p:not(.map-view-notice-title) {
+  margin: 0;
+}
+
+/* Retry button (S4.8): navy fill, white text (about 15:1), the same
+   shape as the app's primary buttons. */
+.map-view-retry {
+  align-self: flex-start;
+  background: var(--color-primary);
+  border: 0;
+  color: var(--text-inverse);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  min-height: 44px;
+  padding: var(--space-2, 0.5rem) var(--space-4, 1rem);
+  text-transform: uppercase;
+}
+
+.map-view-error .map-view-retry {
+  align-self: center;
+}
+
+/* Zero results (S11.3) is not an error, so it does not take the red
+   error style: the same centred layout, with the title in body text
+   colour (#091f2f on white, about 15:1) and the body in secondary
+   text (7.09:1). */
+.map-view-empty {
+  align-items: center;
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary, #58585b);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+  gap: var(--space-3, 0.75rem);
+  inset: 0;
+  justify-content: center;
+  padding: var(--space-4, 1rem);
+  position: absolute;
+  text-align: center;
+  z-index: 2;
+}
+
+.map-view-empty-title {
+  color: var(--color-text, #091f2f);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: 0;
+}
+
+.map-view-empty p:not(.map-view-empty-title) {
+  margin: 0;
+}
+
+.map-view-retry:focus-visible {
+  outline: 3px solid #fcb61a;
+  outline-offset: 2px;
+}
+
+@keyframes map-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* MapLibre specific overrides */
+.maplibregl-map {
+  font-family: var(--font-family);
+}
+
+/* Single markers (S4.6, S11.1, S11.2): the marker element is a <button>, so
+   MapLibre does not need to make it focusable — a button already is
+   one, and Enter/Space activate it natively. The button is a white
+   pill: a coloured dot plus the provider's name in short, dark text.
+   The name is the visible label (plan §3.1); the full details live
+   in the aria-label. The pill's solid white background keeps the
+   dark name readable over any tile, and the colour is never the only
+   carrier — the name is text. */
+.maplibre-marker {
+  align-items: center;
+  background: #fff;
+  border: 2px solid #091f2f;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+  box-sizing: border-box;
+  color: #091f2f;
+  cursor: pointer;
+  display: flex;
+  font-family: var(--font-family);
+  font-size: 13px;
+  font-weight: 600;
+  gap: 5px;
+  line-height: 1.2;
+  min-height: 30px;
+  padding: 2px 10px 2px 3px;
+}
+
+.marker-dot {
+  background-color: #64748b;
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  height: 14px;
+  width: 14px;
+}
+
+.marker-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The "Selected" tag only shows on the picked marker: the highlight
+   is a thicker border plus bold text plus this tag — shape/border
+   and text, never colour alone (plan §3.3). */
+.marker-selected-tag {
+  background: #091f2f;
+  border-radius: 999px;
+  color: #fff;
+  display: none;
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+}
+
+/* A focused marker gets the Fleet-yellow ring. */
+.maplibre-marker:focus-visible {
+  outline: 3px solid #fcb61a;
+  outline-offset: 2px;
+}
+
+/* The picked marker: thicker border, bold name, and the "Selected"
+   tag — a shape/border change plus text, not a colour change alone,
+   so the pick still reads in greyscale. */
+.maplibre-marker.marker-highlighted {
+  border-width: 3px;
+  font-weight: 700;
+}
+
+.maplibre-marker.marker-highlighted .marker-selected-tag {
+  display: inline-block;
+}
+
+/* Cluster markers (S11.2, plan §3.2): one button per cluster, with a
+   shape that differs from a single-provider marker — a rounded
+   square, not a pill — in Fleet navy with the count as white text
+   ("12 providers"). The count is text, not colour alone, and not a
+   dot with no number. */
+.maplibre-marker.maplibre-cluster {
+  background: #091f2f;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 40%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 10px;
+}
+
+.marker-cluster-count {
+  white-space: nowrap;
+}
+
+/* Attribution (S11.1): MapLibre renders it from the style TileJSON
+   ("OpenFreeMap © OpenMapTiles — Data from OpenStreetMap"). The
+   library default is a translucent background, which the contrast
+   gates read against the map underneath — a solid white background
+   and dark text keep it readable over any tile. Links are Fleet blue
+   on white (about 7:1) and underlined. */
+.maplibregl-ctrl-attrib {
+  background-color: #fff;
+  color: #333;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #0b5cab;
+  text-decoration: underline;
+}
+
+/* Zoom control buttons: visible focus ring in Fleet yellow, as on the
+   markers. */
+.maplibregl-ctrl-group button:focus-visible {
+  outline: 3px solid #fcb61a;
+  outline-offset: -3px;
+}
