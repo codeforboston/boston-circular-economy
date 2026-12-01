@@ -1,0 +1,71 @@
+/* Modal bottom sheet (§20B): scrim, at most 60% of the viewport, grab
+   handle, visible X. The page behind stays where it was. */
+
+.bottom-sheet-scrim {
+  background: rgb(9 31 47 / 60%);
+  inset: 0;
+  position: fixed;
+  z-index: 1000;
+}
+
+.bottom-sheet {
+  background: #fff;
+  bottom: 0;
+  box-shadow: 0 -4px 16px rgb(9 31 47 / 20%);
+  display: flex;
+  flex-direction: column;
+  left: 0;
+  max-height: 60vh;
+  position: fixed;
+  right: 0;
+}
+
+.bottom-sheet__handle {
+  background: #828282;
+  border-radius: 2px;
+  height: 4px;
+  margin: 8px auto 0;
+  width: 36px;
+}
+
+.bottom-sheet__header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 8px 0 20px;
+}
+
+.bottom-sheet__title {
+  color: #091f2f;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  margin: 0;
+  outline: none;
+  text-transform: uppercase;
+}
+
+.bottom-sheet__close {
+  align-items: center;
+  background: none;
+  border: none;
+  color: #58585b;
+  cursor: pointer;
+  display: flex;
+  flex: none;
+  font-size: 1.75rem;
+  justify-content: center;
+  line-height: 1;
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.bottom-sheet__close:focus-visible {
+  outline: 3px solid #1871bd;
+  outline-offset: 2px;
+}
+
+.bottom-sheet__content {
+  overflow-y: auto;
+  padding: 0 20px 24px;
+}

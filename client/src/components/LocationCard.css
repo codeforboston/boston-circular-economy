@@ -1,0 +1,227 @@
+.location-card {
+  animation: card-fade-in 0.4s ease-out forwards;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: var(--radius-md, 12px);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-heading);
+  gap: var(--space-2, 8px);
+  opacity: 0;
+  padding: var(--space-3, 16px);
+  text-align: left;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Staggered entrance animation */
+.location-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.location-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.location-card:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.location-card:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.location-card:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.location-card:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+.location-card:nth-child(7) {
+  animation-delay: 0.35s;
+}
+
+.location-card:nth-child(8) {
+  animation-delay: 0.4s;
+}
+
+.location-card:nth-child(n + 9) {
+  animation-delay: 0.45s;
+}
+
+@keyframes card-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.location-card:hover,
+.location-card.is-hovered {
+  border-color: var(--border-color, #bdbdbd);
+  box-shadow: var(--shadow-md, 0 4px 12px rgb(0 0 0 / 8%));
+  transform: translateY(-2px) scale(1.01);
+}
+
+.location-card.is-selected {
+  background: var(--color-green-light, #d1fae5);
+  border-color: var(--color-cta);
+  border-left: 4px solid var(--color-cta);
+  padding-left: calc(var(--space-3, 16px) - 3px); /* Adjust for border width */
+}
+
+.location-card-header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--space-2, 8px);
+  justify-content: space-between;
+}
+
+.location-card-name {
+  color: var(--text-primary, #202124);
+  font-size: var(--text-base, 1rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.location-card-type {
+  background: var(--bg-hover, #f1f3f4);
+  border-radius: var(--radius-pill, 9999px);
+  color: var(--text-secondary, #5f6368);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 500;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/* Hours status */
+.location-card-hours {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.location-card-hours-dot {
+  background-color: var(--text-muted, #9ca3af);
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 8px;
+  width: 8px;
+}
+
+.location-card-hours.is-open .location-card-hours-dot {
+  background-color: var(--color-green);
+}
+
+.location-card-hours.is-closed .location-card-hours-dot {
+  background-color: var(--color-error, #dc2626);
+}
+
+.location-card-hours-label {
+  color: var(--text-secondary, #4b5563);
+  font-size: var(--text-xs, 0.75rem);
+}
+
+.location-card-address {
+  color: var(--text-secondary, #5f6368);
+  font-size: var(--text-sm, 0.875rem);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.location-card-activities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.location-card-activity-tag {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm, 4px);
+  color: var(--text-primary);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 500;
+  padding: 4px 8px;
+}
+
+.location-card-activity-tag:nth-child(3n + 1) {
+  background: #dcfce7;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+
+.location-card-activity-tag:nth-child(3n + 2) {
+  background: #f3e8ff;
+  border-color: #e9d5ff;
+  color: #7e22ce;
+}
+
+.location-card-activity-tag:nth-child(3n) {
+  background: #e0f2fe;
+  border-color: #bae6fd;
+  color: #0369a1;
+}
+
+.location-card-footer {
+  align-items: center;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-3, 12px);
+  padding-top: var(--space-3, 12px);
+}
+
+.location-card-source {
+  align-items: center;
+  color: var(--text-muted, #94a3b8);
+  display: flex;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 500;
+  gap: 4px;
+}
+
+.location-card-source-icon {
+  color: var(--color-green);
+  font-weight: bold;
+}
+
+.location-card-cost {
+  color: var(--color-green-dark);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 600;
+}
+
+.location-card-meta {
+  align-items: center;
+  color: var(--text-secondary, #5f6368);
+  display: flex;
+  font-size: var(--text-xs, 0.75rem);
+  gap: var(--space-2, 8px);
+}
+
+.location-card-distance {
+  font-weight: 500;
+}
+
+.location-card-transit {
+  align-items: center;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  display: inline-flex;
+  font-weight: 500;
+  gap: 4px;
+  padding: 4px 8px;
+}

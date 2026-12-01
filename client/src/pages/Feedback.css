@@ -1,0 +1,165 @@
+/* Feedback page (S7.2): a report about a listing or about the tool.
+   The rules are the FAQ page's own rules, kept unchanged. */
+
+.feedback-page {
+  margin: 0 auto;
+  max-width: 850px;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+/* S10.4: the form carries the sticky action bar (§11), so the page
+   clears it — bar height (72px) plus the safe-area inset plus 16px —
+   and the last field never hides behind the bar. */
+.feedback-page--has-bar {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px) + 16px);
+}
+
+.feedback-page__back {
+  align-items: center;
+  color: var(--color-primary);
+  display: inline-flex;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.feedback-page__back:focus-visible {
+  outline: 3px solid #1871bd;
+  outline-offset: 2px;
+}
+
+.feedback-page h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: 1rem;
+  text-transform: none;
+}
+
+.feedback-page p {
+  max-width: 65ch;
+}
+
+.feedback-page__context {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.feedback-page__link {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.feedback-page__hint {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+}
+
+.feedback-kind-switch {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+}
+
+.feedback-kind-switch__button {
+  background: var(--color-surface);
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+}
+
+.feedback-kind-switch__button--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.feedback-kind-switch__button:focus-visible {
+  outline: 3px solid #1871bd;
+  outline-offset: 2px;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  max-width: 65ch;
+}
+
+.feedback-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.feedback-form__field label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.feedback-form__field select,
+.feedback-form__field textarea,
+.feedback-form__field input {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+  min-height: 48px;
+  padding: 0.625rem 0.75rem;
+  width: 100%;
+}
+
+.feedback-form__field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.feedback-form__field select:focus-visible,
+.feedback-form__field textarea:focus-visible,
+.feedback-form__field input:focus-visible {
+  outline: 3px solid #1871bd;
+  outline-offset: 2px;
+}
+
+.feedback-form__error {
+  color: var(--color-error);
+  font-weight: 700;
+  margin: 0;
+}
+
+.feedback-form__hint {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.feedback-form__submit {
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+}
+
+.feedback-confirmation {
+  border-top: 4px solid var(--color-primary);
+  padding-top: 1.5rem;
+}
+
+.feedback-confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.feedback-confirmation__actions .btn {
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+}
