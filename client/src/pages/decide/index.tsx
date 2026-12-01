@@ -56,7 +56,12 @@ function DecidePage() {
           <div className="section-rule" />
           <p className="field-help">Select the service type you know you want.</p>
           <div className="choice-list">
-            <ChoiceCard title="Repair" description="Fix your items or learn skills. Find service providers." to="/decide" />
+            <ChoiceCard
+              title="Repair"
+              description="Fix your items or learn skills. Find service providers."
+              to="/decide/repair"
+              search={{ item: itemInput.trim() }}
+            />
             <ChoiceCard
               title="Reuse"
               description="Get, buy, or donate items. Find nearby locations."
@@ -88,7 +93,7 @@ function DecidePage() {
 type ChoiceCardProps = {
   title: string
   description: string
-  to: '/decide' | '/decide/reuse' | '/decide/recycle' | '/decide/join'
+  to: '/decide' | '/decide/repair' | '/decide/reuse' | '/decide/recycle' | '/decide/join'
   search?: { item: string }
 }
 

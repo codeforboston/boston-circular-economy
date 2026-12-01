@@ -1,6 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/decide/repair/')({
+  validateSearch: (search: Record<string, unknown>) => ({
+    item: typeof search.item === 'string' ? search.item : '',
+  }),
   component: RepairPage,
 })
 
