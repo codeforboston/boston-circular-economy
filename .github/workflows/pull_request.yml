@@ -46,6 +46,6 @@ jobs:
       - name: Check openapi.json is up to date
         run: |
           git diff --exit-code -- client/src/api/openapi.json || {
-            echo "::error::client/src/api/openapi.json is out of date. Run 'npm run gen:api' in client/ and commit the updated openapi.json."
+            echo "::error::client/src/api/openapi.json is out of date. Run 'npm run gen:api' in client/ and commit the updated openapi.json and schema.d.ts."
             exit 1
           }
