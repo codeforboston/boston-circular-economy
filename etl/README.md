@@ -139,7 +139,7 @@ processor = MergeProcessor()
 merged_locations, merged_location_provenance = processor.process(locations_by_source)
 
 store.write_output_locations(merged_locations)
-store.write_location_provenance(write_output_locations)
+store.write_location_provenance(merged_location_provenance)
 ```
 
 See [`src/etl/jobs/merge_process_to_local.py`](src/etl/jobs/merge_process_to_local.py) for the full job implementation.
