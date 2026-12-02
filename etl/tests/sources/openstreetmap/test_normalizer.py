@@ -9,9 +9,9 @@ from contracts.domain import (
 from etl.sources.openstreetmap.normalizer import OpenStreetMapNormalizer
 
 
-def test_complete_node_is_normalized(make_raw_location):
+def test_complete_node_is_normalized(make_raw_osm_location):
     # Setup
-    raw = make_raw_location(
+    raw = make_raw_osm_location(
         data_source_id="node/1",
         payload={
             "type": "node",
@@ -22,6 +22,7 @@ def test_complete_node_is_normalized(make_raw_location):
                 "name": "Re-Use Shop",
                 "addr:housenumber": "12",
                 "addr:street": "Main Street",
+                "addr:unit": "Suite 4",
                 "addr:city": "Boston",
                 "addr:state": "MA",
                 "addr:postcode": "02114",
@@ -43,7 +44,10 @@ def test_complete_node_is_normalized(make_raw_location):
         lat=42.36,
         lon=-71.06,
         address=Address(
-            street="12 Main Street", city="Boston", state="MA", postcode="02114"
+            street="12 Main Street Suite 4",
+            city="Boston",
+            state="MA",
+            postcode="02114",
         ),
         contact=Contact(phone="+1 617 555 0100", website="https://example.com"),
         services=[],
@@ -51,9 +55,9 @@ def test_complete_node_is_normalized(make_raw_location):
     )
 
 
-def test_way_uses_center_coordinates(make_raw_location):
+def test_way_uses_center_coordinates(make_raw_osm_location):
     # Setup
-    raw = make_raw_location(
+    raw = make_raw_osm_location(
         payload={
             "type": "way",
             "id": 2,
@@ -79,9 +83,9 @@ def test_way_uses_center_coordinates(make_raw_location):
     )
 
 
-def test_contact_prefix_fallback(make_raw_location):
+def test_contact_prefix_fallback(make_raw_osm_location):
     # Setup
-    both = make_raw_location(
+    both = make_raw_osm_location(
         tags={
             "name": "Both",
             "phone": "+1 617 555 0100",
@@ -90,7 +94,7 @@ def test_contact_prefix_fallback(make_raw_location):
             "contact:website": "https://prefixed.example.com",
         }
     )
-    blank_bare = make_raw_location(
+    blank_bare = make_raw_osm_location(
         tags={
             "name": "Blank Bare",
             "phone": "  ",
@@ -111,9 +115,11 @@ def test_contact_prefix_fallback(make_raw_location):
     )
 
 
-def test_street_without_housenumber(make_raw_location):
+def test_street_without_housenumber(make_raw_osm_location):
     # Setup
-    raw = make_raw_location(tags={"name": "Street Only", "addr:street": "Main Street"})
+    raw = make_raw_osm_location(
+        tags={"name": "Street Only", "addr:street": "Main Street"}
+    )
 
     # Execute
     [loc] = OpenStreetMapNormalizer().normalize([raw])
@@ -122,9 +128,20 @@ def test_street_without_housenumber(make_raw_location):
     assert loc.address == Address(street="Main Street")
 
 
-def test_missing_optional_fields_become_none(make_raw_location):
+def test_unit_without_street_is_dropped(make_raw_osm_location):
     # Setup
-    raw = make_raw_location(tags={"name": "Name Only"})
+    raw = make_raw_osm_location(tags={"name": "Unit Only", "addr:unit": "4"})
+
+    # Execute
+    [loc] = OpenStreetMapNormalizer().normalize([raw])
+
+    # Verify
+    assert loc.address == Address()
+
+
+def test_missing_optional_fields_become_none(make_raw_osm_location):
+    # Setup
+    raw = make_raw_osm_location(tags={"name": "Name Only"})
 
     # Execute
     [loc] = OpenStreetMapNormalizer().normalize([raw])
@@ -143,11 +160,11 @@ def test_missing_optional_fields_become_none(make_raw_location):
     )
 
 
-def test_missing_name_is_skipped(make_raw_location):
+def test_missing_name_is_skipped(make_raw_osm_location):
     # Setup
-    no_name = make_raw_location(tags={})
-    blank_name = make_raw_location(tags={"name": "  "})
-    valid = make_raw_location(tags={"name": "Valid"})
+    no_name = make_raw_osm_location(tags={})
+    blank_name = make_raw_osm_location(tags={"name": "  "})
+    valid = make_raw_osm_location(tags={"name": "Valid"})
 
     # Execute
     result = OpenStreetMapNormalizer().normalize([no_name, blank_name, valid])
@@ -156,12 +173,12 @@ def test_missing_name_is_skipped(make_raw_location):
     assert [loc.data_source_id for loc in result] == [valid.data_source_id]
 
 
-def test_missing_coordinates_are_skipped(make_raw_location):
+def test_missing_coordinates_are_skipped(make_raw_osm_location):
     # Setup
-    way = make_raw_location(
+    way = make_raw_osm_location(
         payload={"type": "way", "id": 3, "tags": {"name": "No Center"}},
     )
-    node = make_raw_location(
+    node = make_raw_osm_location(
         payload={"type": "node", "id": 4, "tags": {"name": "No Coordinates"}},
     )
 

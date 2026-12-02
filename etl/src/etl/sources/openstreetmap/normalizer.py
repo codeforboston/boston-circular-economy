@@ -33,12 +33,20 @@ def _address(tags: dict[str, str]) -> Address:
     """
     Build an Address from the addr:* tags, with missing parts as None.
 
-    The street includes the house number when both are present (e.g. "12 Main Street").
+    The street includes the house number and unit when present
+    (e.g. "12 Main Street Suite 4"). The unit is added as written, and matching
+    reads it back off the end of the street.
     """
     street = _clean(tags.get("addr:street"))
     housenumber = _clean(tags.get("addr:housenumber"))
+    unit = _clean(tags.get("addr:unit"))
     if street and housenumber:
         street = f"{housenumber} {street}"
+    # TODO(#139): units are written many ways in OSM (4, Suite 101, 2nd Floor,
+    # 1;2;3, North Station), and some make the street unreadable to matching.
+    # Format the unit properly instead of adding it as written.
+    if street and unit:
+        street = f"{street} {unit}"
     return Address(
         street=street,
         city=_clean(tags.get("addr:city")),

@@ -56,7 +56,7 @@ def make_location():
 
 
 @pytest.fixture
-def make_raw_location():
+def make_raw_osm_location():
     """Factory for an OpenStreetMap RawLocation, with overridable fields.
 
     `tags` replaces the default node's tags (no merge); `payload` replaces the
