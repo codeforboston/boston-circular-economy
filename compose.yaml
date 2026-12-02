@@ -1,0 +1,12 @@
+services:
+  api:
+    build: { context: ., target: api }
+    volumes:
+      - ./etl/data:/data:ro
+
+  client:
+    build: { context: ., target: client }
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
