@@ -5,6 +5,10 @@
     "client"
   ],
   "scripts": {
-    "dev": "npm run dev -w client"
+    "dev": "npm run dev -w client",
+    "test": "npm run test -w client"
+  },
+  "dependencies": {
+    "vitest": "4.1.11"
   }
 }

@@ -9,14 +9,60 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './pages/__root'
+import { Route as ResultsRouteImport } from './pages/results'
+import { Route as RepairFormRouteImport } from './pages/repair-form'
+import { Route as FeedbackRouteImport } from './pages/feedback'
+import { Route as FaqRouteImport } from './pages/faq'
+import { Route as ExploreRouteImport } from './pages/explore'
+import { Route as ConfirmationRouteImport } from './pages/confirmation'
 import { Route as IndexRouteImport } from './pages/index'
 import { Route as SearchIndexRouteImport } from './pages/search/index'
 import { Route as DevIndexRouteImport } from './pages/dev/index'
 import { Route as DecideIndexRouteImport } from './pages/decide/index'
+import { Route as OptionsOptionIdRouteImport } from './pages/options/$optionId'
+import { Route as DecisionTravelRouteImport } from './pages/decision/travel'
+import { Route as DecisionRecommendationRouteImport } from './pages/decision/recommendation'
+import { Route as DecisionPreferencesRouteImport } from './pages/decision/preferences'
+import { Route as DecisionItemsRouteImport } from './pages/decision/items'
+import { Route as DecisionGoalRouteImport } from './pages/decision/goal'
+import { Route as DecideReuseRouteImport } from './pages/decide/reuse'
+import { Route as DecideRepairRouteImport } from './pages/decide/repair'
+import { Route as DecideRecycleRouteImport } from './pages/decide/recycle'
+import { Route as DecideJoinRouteImport } from './pages/decide/join'
 import { Route as DevPrototypeFolderExampleIndexRouteImport } from './pages/dev/prototype-folder-example/index'
 import { Route as DevFuzzySearchIndexRouteImport } from './pages/dev/fuzzy-search/index'
 import { Route as DecideServiceTypeIndexRouteImport } from './pages/decide/service-type/index'
 
+const ResultsRoute = ResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RepairFormRoute = RepairFormRouteImport.update({
+  id: '/repair-form',
+  path: '/repair-form',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedbackRoute = FeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfirmationRoute = ConfirmationRouteImport.update({
+  id: '/confirmation',
+  path: '/confirmation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -35,6 +81,56 @@ const DevIndexRoute = DevIndexRouteImport.update({
 const DecideIndexRoute = DecideIndexRouteImport.update({
   id: '/decide/',
   path: '/decide/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OptionsOptionIdRoute = OptionsOptionIdRouteImport.update({
+  id: '/options/$optionId',
+  path: '/options/$optionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionTravelRoute = DecisionTravelRouteImport.update({
+  id: '/decision/travel',
+  path: '/decision/travel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionRecommendationRoute = DecisionRecommendationRouteImport.update({
+  id: '/decision/recommendation',
+  path: '/decision/recommendation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionPreferencesRoute = DecisionPreferencesRouteImport.update({
+  id: '/decision/preferences',
+  path: '/decision/preferences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionItemsRoute = DecisionItemsRouteImport.update({
+  id: '/decision/items',
+  path: '/decision/items',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionGoalRoute = DecisionGoalRouteImport.update({
+  id: '/decision/goal',
+  path: '/decision/goal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecideReuseRoute = DecideReuseRouteImport.update({
+  id: '/decide/reuse',
+  path: '/decide/reuse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecideRepairRoute = DecideRepairRouteImport.update({
+  id: '/decide/repair',
+  path: '/decide/repair',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecideRecycleRoute = DecideRecycleRouteImport.update({
+  id: '/decide/recycle',
+  path: '/decide/recycle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecideJoinRoute = DecideJoinRouteImport.update({
+  id: '/decide/join',
+  path: '/decide/join',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevPrototypeFolderExampleIndexRoute =
@@ -56,6 +152,22 @@ const DecideServiceTypeIndexRoute = DecideServiceTypeIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/confirmation': typeof ConfirmationRoute
+  '/explore': typeof ExploreRoute
+  '/faq': typeof FaqRoute
+  '/feedback': typeof FeedbackRoute
+  '/repair-form': typeof RepairFormRoute
+  '/results': typeof ResultsRoute
+  '/decide/join': typeof DecideJoinRoute
+  '/decide/recycle': typeof DecideRecycleRoute
+  '/decide/repair': typeof DecideRepairRoute
+  '/decide/reuse': typeof DecideReuseRoute
+  '/decision/goal': typeof DecisionGoalRoute
+  '/decision/items': typeof DecisionItemsRoute
+  '/decision/preferences': typeof DecisionPreferencesRoute
+  '/decision/recommendation': typeof DecisionRecommendationRoute
+  '/decision/travel': typeof DecisionTravelRoute
+  '/options/$optionId': typeof OptionsOptionIdRoute
   '/decide/': typeof DecideIndexRoute
   '/dev/': typeof DevIndexRoute
   '/search/': typeof SearchIndexRoute
@@ -65,6 +177,22 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/confirmation': typeof ConfirmationRoute
+  '/explore': typeof ExploreRoute
+  '/faq': typeof FaqRoute
+  '/feedback': typeof FeedbackRoute
+  '/repair-form': typeof RepairFormRoute
+  '/results': typeof ResultsRoute
+  '/decide/join': typeof DecideJoinRoute
+  '/decide/recycle': typeof DecideRecycleRoute
+  '/decide/repair': typeof DecideRepairRoute
+  '/decide/reuse': typeof DecideReuseRoute
+  '/decision/goal': typeof DecisionGoalRoute
+  '/decision/items': typeof DecisionItemsRoute
+  '/decision/preferences': typeof DecisionPreferencesRoute
+  '/decision/recommendation': typeof DecisionRecommendationRoute
+  '/decision/travel': typeof DecisionTravelRoute
+  '/options/$optionId': typeof OptionsOptionIdRoute
   '/decide': typeof DecideIndexRoute
   '/dev': typeof DevIndexRoute
   '/search': typeof SearchIndexRoute
@@ -75,6 +203,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/confirmation': typeof ConfirmationRoute
+  '/explore': typeof ExploreRoute
+  '/faq': typeof FaqRoute
+  '/feedback': typeof FeedbackRoute
+  '/repair-form': typeof RepairFormRoute
+  '/results': typeof ResultsRoute
+  '/decide/join': typeof DecideJoinRoute
+  '/decide/recycle': typeof DecideRecycleRoute
+  '/decide/repair': typeof DecideRepairRoute
+  '/decide/reuse': typeof DecideReuseRoute
+  '/decision/goal': typeof DecisionGoalRoute
+  '/decision/items': typeof DecisionItemsRoute
+  '/decision/preferences': typeof DecisionPreferencesRoute
+  '/decision/recommendation': typeof DecisionRecommendationRoute
+  '/decision/travel': typeof DecisionTravelRoute
+  '/options/$optionId': typeof OptionsOptionIdRoute
   '/decide/': typeof DecideIndexRoute
   '/dev/': typeof DevIndexRoute
   '/search/': typeof SearchIndexRoute
@@ -86,6 +230,22 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/confirmation'
+    | '/explore'
+    | '/faq'
+    | '/feedback'
+    | '/repair-form'
+    | '/results'
+    | '/decide/join'
+    | '/decide/recycle'
+    | '/decide/repair'
+    | '/decide/reuse'
+    | '/decision/goal'
+    | '/decision/items'
+    | '/decision/preferences'
+    | '/decision/recommendation'
+    | '/decision/travel'
+    | '/options/$optionId'
     | '/decide/'
     | '/dev/'
     | '/search/'
@@ -95,6 +255,22 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/confirmation'
+    | '/explore'
+    | '/faq'
+    | '/feedback'
+    | '/repair-form'
+    | '/results'
+    | '/decide/join'
+    | '/decide/recycle'
+    | '/decide/repair'
+    | '/decide/reuse'
+    | '/decision/goal'
+    | '/decision/items'
+    | '/decision/preferences'
+    | '/decision/recommendation'
+    | '/decision/travel'
+    | '/options/$optionId'
     | '/decide'
     | '/dev'
     | '/search'
@@ -104,6 +280,22 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/confirmation'
+    | '/explore'
+    | '/faq'
+    | '/feedback'
+    | '/repair-form'
+    | '/results'
+    | '/decide/join'
+    | '/decide/recycle'
+    | '/decide/repair'
+    | '/decide/reuse'
+    | '/decision/goal'
+    | '/decision/items'
+    | '/decision/preferences'
+    | '/decision/recommendation'
+    | '/decision/travel'
+    | '/options/$optionId'
     | '/decide/'
     | '/dev/'
     | '/search/'
@@ -114,6 +306,22 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConfirmationRoute: typeof ConfirmationRoute
+  ExploreRoute: typeof ExploreRoute
+  FaqRoute: typeof FaqRoute
+  FeedbackRoute: typeof FeedbackRoute
+  RepairFormRoute: typeof RepairFormRoute
+  ResultsRoute: typeof ResultsRoute
+  DecideJoinRoute: typeof DecideJoinRoute
+  DecideRecycleRoute: typeof DecideRecycleRoute
+  DecideRepairRoute: typeof DecideRepairRoute
+  DecideReuseRoute: typeof DecideReuseRoute
+  DecisionGoalRoute: typeof DecisionGoalRoute
+  DecisionItemsRoute: typeof DecisionItemsRoute
+  DecisionPreferencesRoute: typeof DecisionPreferencesRoute
+  DecisionRecommendationRoute: typeof DecisionRecommendationRoute
+  DecisionTravelRoute: typeof DecisionTravelRoute
+  OptionsOptionIdRoute: typeof OptionsOptionIdRoute
   DecideIndexRoute: typeof DecideIndexRoute
   DevIndexRoute: typeof DevIndexRoute
   SearchIndexRoute: typeof SearchIndexRoute
@@ -124,6 +332,48 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/results': {
+      id: '/results'
+      path: '/results'
+      fullPath: '/results'
+      preLoaderRoute: typeof ResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/repair-form': {
+      id: '/repair-form'
+      path: '/repair-form'
+      fullPath: '/repair-form'
+      preLoaderRoute: typeof RepairFormRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confirmation': {
+      id: '/confirmation'
+      path: '/confirmation'
+      fullPath: '/confirmation'
+      preLoaderRoute: typeof ConfirmationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -152,6 +402,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DecideIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/options/$optionId': {
+      id: '/options/$optionId'
+      path: '/options/$optionId'
+      fullPath: '/options/$optionId'
+      preLoaderRoute: typeof OptionsOptionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision/travel': {
+      id: '/decision/travel'
+      path: '/decision/travel'
+      fullPath: '/decision/travel'
+      preLoaderRoute: typeof DecisionTravelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision/recommendation': {
+      id: '/decision/recommendation'
+      path: '/decision/recommendation'
+      fullPath: '/decision/recommendation'
+      preLoaderRoute: typeof DecisionRecommendationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision/preferences': {
+      id: '/decision/preferences'
+      path: '/decision/preferences'
+      fullPath: '/decision/preferences'
+      preLoaderRoute: typeof DecisionPreferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision/items': {
+      id: '/decision/items'
+      path: '/decision/items'
+      fullPath: '/decision/items'
+      preLoaderRoute: typeof DecisionItemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision/goal': {
+      id: '/decision/goal'
+      path: '/decision/goal'
+      fullPath: '/decision/goal'
+      preLoaderRoute: typeof DecisionGoalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decide/reuse': {
+      id: '/decide/reuse'
+      path: '/decide/reuse'
+      fullPath: '/decide/reuse'
+      preLoaderRoute: typeof DecideReuseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decide/repair': {
+      id: '/decide/repair'
+      path: '/decide/repair'
+      fullPath: '/decide/repair'
+      preLoaderRoute: typeof DecideRepairRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decide/recycle': {
+      id: '/decide/recycle'
+      path: '/decide/recycle'
+      fullPath: '/decide/recycle'
+      preLoaderRoute: typeof DecideRecycleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decide/join': {
+      id: '/decide/join'
+      path: '/decide/join'
+      fullPath: '/decide/join'
+      preLoaderRoute: typeof DecideJoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dev/prototype-folder-example/': {
       id: '/dev/prototype-folder-example/'
       path: '/dev/prototype-folder-example'
@@ -178,6 +498,22 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConfirmationRoute: ConfirmationRoute,
+  ExploreRoute: ExploreRoute,
+  FaqRoute: FaqRoute,
+  FeedbackRoute: FeedbackRoute,
+  RepairFormRoute: RepairFormRoute,
+  ResultsRoute: ResultsRoute,
+  DecideJoinRoute: DecideJoinRoute,
+  DecideRecycleRoute: DecideRecycleRoute,
+  DecideRepairRoute: DecideRepairRoute,
+  DecideReuseRoute: DecideReuseRoute,
+  DecisionGoalRoute: DecisionGoalRoute,
+  DecisionItemsRoute: DecisionItemsRoute,
+  DecisionPreferencesRoute: DecisionPreferencesRoute,
+  DecisionRecommendationRoute: DecisionRecommendationRoute,
+  DecisionTravelRoute: DecisionTravelRoute,
+  OptionsOptionIdRoute: OptionsOptionIdRoute,
   DecideIndexRoute: DecideIndexRoute,
   DevIndexRoute: DevIndexRoute,
   SearchIndexRoute: SearchIndexRoute,

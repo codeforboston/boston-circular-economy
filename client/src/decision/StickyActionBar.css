@@ -1,0 +1,77 @@
+/* Sticky bottom action bar (component-system.md §11, S10.4): the one
+   action, always in reach. Fixed to the bottom of the viewport, full
+   width, white, 1px top border, no shadow. Content height 72px plus
+   the phone's safe-area inset at the bottom. One slot: one primary
+   button, at least 56px high, full width inside the bar. */
+
+.sticky-action-bar {
+  background: #fff;
+  border-top: 1px solid #e0e0e0;
+  bottom: 0;
+  left: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  position: fixed;
+  right: 0;
+  z-index: 20;
+}
+
+/* Desktop: the same bar, the same height, centred in the Fleet
+   container (max about 1066px) instead of full width (§11). */
+.sticky-action-bar__inner {
+  align-items: center;
+  display: flex;
+  margin: 0 auto;
+  max-width: 1066px;
+  min-height: 72px;
+  padding: 8px 20px;
+}
+
+/* The one action fills the bar, whatever it is — a button, a submit
+   button, or a link styled as a button. */
+.sticky-action-bar__inner > * {
+  flex: 1 1 auto;
+  min-height: 56px;
+  width: 100%;
+}
+
+.sticky-action-bar__inner .decision-button,
+.sticky-action-bar__inner .btn {
+  min-height: 56px;
+}
+
+/* The disabled reason strip (§11): a Lora 16px line in body-text
+   colour, directly above the button, part of the bar block, shown only
+   while the button is disabled. The button stays full width — the
+   reason never squeezes it. */
+.sticky-action-bar__reason {
+  background: #fff;
+  color: #58585b;
+  font-family: Lora, Georgia, serif;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 auto;
+  max-width: 1066px;
+  padding: 8px 20px;
+}
+
+/* The bar's note: the plain-words line that stands in place of an
+   action when the page has none to offer (event detail for a dateless
+   event — no registration form for an event with no date). Centred,
+   same height as the button row. */
+.sticky-action-bar__note {
+  align-items: center;
+  color: #58585b;
+  display: flex;
+  font-size: 16px;
+  justify-content: center;
+  margin: 0;
+  min-height: 56px;
+  text-align: center;
+}
+
+/* The bar never covers the footer: while a bar is mounted, the global
+   footer keeps its own padding plus the bar's clearance (bar height +
+   safe area + 16px) below it, so its last line clears the bar. */
+body.has-sticky-action-bar .app-footer {
+  padding-bottom: calc(2rem + 72px + env(safe-area-inset-bottom, 0px) + 16px);
+}

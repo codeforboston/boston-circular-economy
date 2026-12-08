@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "gen:api": "uv run --project ../server python ../server/scripts/export_openapi.py && openapi-typescript src/api/openapi.json -o src/api/schema.d.ts"
+    "gen:api": "uv run --project ../server python ../server/scripts/export_openapi.py && openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.104.5",
@@ -16,7 +17,8 @@
     "@tanstack/router-plugin": "^1.166.2",
     "openapi-fetch": "^0.17.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "maplibre-gl": "6.19.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
