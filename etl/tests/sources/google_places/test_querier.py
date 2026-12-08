@@ -217,3 +217,40 @@ def test_fetch_requires_api_key(monkeypatch):
 
     with pytest.raises(RuntimeError, match="GOOGLE_API_KEY is not set"):
         querier.fetch()    
+
+@pytest.mark.parametrize("connection_error", [httpx.ConnectError, httpx.ConnectTimeout])
+def test_fetch_retries_connection_failure(monkeypatch, connection_error):
+    """Retry the same request when the first connection attempt fails."""
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
+    sent_bodies = []
+    delays = []
+    monkeypatch.setattr(querier_module, "sleep", delays.append)
+
+    def fake_post(self, url, *, json, headers):
+        sent_bodies.append(json.copy())
+        request = httpx.Request("POST", url)
+
+        if len(sent_bodies) == 1:
+            raise connection_error("Simulated connection failure", request=request)
+
+        return httpx.Response(
+            200,
+            json={"places": [{"id": "test-place-1"}]},
+            request=request,
+        )
+
+    monkeypatch.setattr(httpx.Client, "post", fake_post)
+
+    querier = GooglePlacesQuerier(
+        text_query="appliance repair",
+        latitude=42.3601,
+        longitude=-71.0589,
+        radius_m=10000,
+    )
+
+    results = querier.fetch()
+
+    assert len(sent_bodies) == 2
+    assert sent_bodies[0] == sent_bodies[1]
+    assert delays == [1]
+    assert [result.data_source_id for result in results] == ["test-place-1"]

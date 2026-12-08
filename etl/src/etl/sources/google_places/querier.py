@@ -83,7 +83,7 @@ class GooglePlacesQuerier(BaseQuerier):
                 next_page_token = page.get("nextPageToken")
                 if not next_page_token:
                     break
-
+                # Google returns nextPageToken; the next request sends it as pageToken.    
                 body["pageToken"] = next_page_token
 
         return locations
@@ -92,13 +92,17 @@ class GooglePlacesQuerier(BaseQuerier):
         max_attempts = 3
 
         for attempt in range(1, max_attempts + 1):
-            response = client.post(TEXT_SEARCH_URL, json=body, headers=headers)
-            status = response.status_code
-            retryable = status == 429 or 500 <= status < 600
+            try:
+                response = client.post(TEXT_SEARCH_URL, json=body, headers=headers)
+            except (httpx.ConnectError, httpx.ConnectTimeout):
+                if attempt == max_attempts:
+                    raise
+            else:
+                status = response.status_code
+                retryable = status == 429 or 500 <= status < 600
 
-            if retryable and attempt < max_attempts:
-                sleep(2 ** (attempt - 1))
-                continue
+                if not retryable or attempt == max_attempts:
+                    response.raise_for_status()
+                    return response.json()
 
-            response.raise_for_status()
-            return response.json()
+            sleep(2 ** (attempt - 1))
