@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 
@@ -5,72 +6,99 @@ export const Route = createFileRoute('/decide/repair/')({
   component: RepairPage,
 })
 
-// TODO: confirm option wording against the Figma designs.
 const REPAIR_METHODS = [
   {
-    value: 'professional',
-    title: 'Have it repaired for me',
-    description: 'Find a repair shop or service provider to fix my item.',
+    value: 'diy',
+    title: 'Repair it yourself.',
   },
   {
-    value: 'diy',
-    title: 'Repair it myself',
-    description: 'Find a repair café, workshop, or class to learn how.',
+    value: 'professional',
+    title: 'Repair it by someone else.',
   },
 ] as const
 
 const PRIORITIES = [
-  { value: 'cost', label: 'Keeping the cost low.' },
-  { value: 'speed', label: 'Getting it back quickly.' },
-  { value: 'quality', label: 'High-quality, long-lasting repair.' },
-  { value: 'convenience', label: 'Convenient location and hours.' },
+  { value: 'cost', label: 'Saving money.' },
+  { value: 'time', label: 'Saving time.' },
 ] as const
 
 type RepairMethod = (typeof REPAIR_METHODS)[number]['value']
 type Priority = (typeof PRIORITIES)[number]['value']
 
-// Top-level page component: owns the state for all three input fields.
 function RepairPage() {
-  const [repairMethod, setRepairMethod] = useState<RepairMethod | null>(null)
-  const [priority, setPriority] = useState<Priority | null>(null)
-  const [distance, setDistance] = useState('5')
+  const [repairMethod, setRepairMethod] =
+    useState<RepairMethod>('professional')
+
+  const [priority, setPriority] =
+    useState<Priority>('time')
+
+  const [travelMethod, setTravelMethod] = useState('Walking')
+  const [location, setLocation] = useState('02134 - Allston, CA')
+  const [distance, setDistance] = useState('1')
 
   return (
     <main style={{ maxWidth: '40rem', margin: '0 auto', padding: '1rem' }}>
-      <h1>Repair services</h1>
-      <HowToRepair value={repairMethod} onChange={setRepairMethod} />
-      <WhatMatters value={priority} onChange={setPriority} />
-      <HowFar value={distance} onChange={setDistance} />
+      <header>
+        <h1>HELP YOU DECIDE</h1>
+
+        <p>
+          We help you decide to repair, reuse, and recycle your items.
+        </p>
+      </header>
+
+      <section>
+        <h2>REPAIR SERVICES</h2>
+
+        <p>Your item: Winter coat</p>
+
+        <p>
+          Based on what you selected, we recommend you repair your item.
+        </p>
+
+        <HowToRepair
+          value={repairMethod}
+          onChange={setRepairMethod}
+        />
+
+        <WhatMatters
+          value={priority}
+          onChange={setPriority}
+        />
+
+        <HowFar
+          travelMethod={travelMethod}
+          onTravelMethodChange={setTravelMethod}
+          location={location}
+          onLocationChange={setLocation}
+          distance={distance}
+          onDistanceChange={setDistance}
+        />
+      </section>
     </main>
   )
 }
 
-const fieldsetStyle = { marginTop: '1.5rem', padding: '1rem' }
-const optionStyle = { display: 'block', marginTop: '0.5rem' }
-
 // 1. How do you want to repair it?
 type HowToRepairProps = {
-  value: RepairMethod | null
+  value: RepairMethod
   onChange: (value: RepairMethod) => void
 }
 
 function HowToRepair({ value, onChange }: HowToRepairProps) {
   return (
-    <fieldset style={fieldsetStyle}>
-      <legend>1. How do you want to repair it?</legend>
+    <fieldset>
+      <legend>1. How do you want to repair it? *</legend>
+
       {REPAIR_METHODS.map((option) => (
-        <label key={option.value} style={optionStyle}>
+        <label key={option.value}>
           <input
             type="radio"
             name="repair-method"
             value={option.value}
             checked={value === option.value}
             onChange={() => onChange(option.value)}
-          />{' '}
-          <strong>{option.title}</strong>
-          <span style={{ display: 'block', marginLeft: '1.5rem' }}>
-            {option.description}
-          </span>
+          />
+          {option.title}
         </label>
       ))}
     </fieldset>
@@ -79,23 +107,24 @@ function HowToRepair({ value, onChange }: HowToRepairProps) {
 
 // 2. What matters most to you?
 type WhatMattersProps = {
-  value: Priority | null
+  value: Priority
   onChange: (value: Priority) => void
 }
 
 function WhatMatters({ value, onChange }: WhatMattersProps) {
   return (
-    <fieldset style={fieldsetStyle}>
-      <legend>2. What matters most to you?</legend>
+    <fieldset>
+      <legend>2. What matters most to you? *</legend>
+
       {PRIORITIES.map((option) => (
-        <label key={option.value} style={optionStyle}>
+        <label key={option.value}>
           <input
             type="radio"
             name="priority"
             value={option.value}
             checked={value === option.value}
             onChange={() => onChange(option.value)}
-          />{' '}
+          />
           {option.label}
         </label>
       ))}
@@ -105,27 +134,73 @@ function WhatMatters({ value, onChange }: WhatMattersProps) {
 
 // 3. How far do you want to go?
 type HowFarProps = {
-  value: string
-  onChange: (value: string) => void
+  travelMethod: string
+  onTravelMethodChange: (value: string) => void
+  location: string
+  onLocationChange: (value: string) => void
+  distance: string
+  onDistanceChange: (value: string) => void
 }
 
-function HowFar({ value, onChange }: HowFarProps) {
+function HowFar({
+  travelMethod,
+  onTravelMethodChange,
+  location,
+  onLocationChange,
+  distance,
+  onDistanceChange,
+}: HowFarProps) {
   return (
-    <fieldset style={fieldsetStyle}>
-      <legend>3. How far do you want to go?</legend>
-      <label htmlFor="repair-distance" style={optionStyle}>
-        Distance{' '}
+    <fieldset>
+      <legend>3. How far do you want to go? *</legend>
+
+      <div>
+        <label htmlFor="travel-method">
+          GETTING THERE BY
+        </label>
+
+        <select
+          id="travel-method"
+          value={travelMethod}
+          onChange={(e) => onTravelMethodChange(e.target.value)}
+        >
+          <option value="Walking">Walking</option>
+        </select>
+      </div>
+
+      <div>
+        <label htmlFor="location">
+          ZIP CODE / CITY
+        </label>
+
         <input
-          id="repair-distance"
-          type="number"
-          min="1"
-          max="100"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          style={{ width: '5rem' }}
-        />{' '}
-        miles
-      </label>
+          id="location"
+          type="text"
+          value={location}
+          onChange={(e) => onLocationChange(e.target.value)}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="distance">
+          DISTANCE
+        </label>
+
+        <select
+          id="distance"
+          value={distance}
+          onChange={(e) => onDistanceChange(e.target.value)}
+        >
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+        </select>
+
+        <span> Miles</span>
+      </div>
     </fieldset>
   )
 }
