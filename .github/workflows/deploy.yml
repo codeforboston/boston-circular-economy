@@ -21,10 +21,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy-pages.outputs.page_url }}
+  # Build and deploy are separate jobs on purpose: separation gives time for deploy
+  # job to find built artifacts, avoiding intermittently fails with 'No artifacts 
+  # named "github-pages" were found'.
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -46,6 +46,14 @@ jobs:
         with:
           # Upload client build output to GitHub Pages
           path: ./client/dist
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy-pages.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deploy-pages
         uses: actions/deploy-pages@v4
