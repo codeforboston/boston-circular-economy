@@ -30,7 +30,7 @@ Designs live in our [Figma file](https://www.figma.com/design/KM7zoiBsiEhLITkrWG
 
 ## Running locally
 
-You'll need [Node.js](https://nodejs.org/) for the client and [uv](https://docs.astral.sh/uv/getting-started/installation/) for the Python parts.
+You'll need [Node.js](https://nodejs.org/) 24 for the client and [uv](https://docs.astral.sh/uv/getting-started/installation/) for the Python parts. The Node version is pinned in [`.nvmrc`](.nvmrc); with [nvm](https://github.com/nvm-sh/nvm), run `nvm install` in the repo root to get it. `npm install` stops with an error on any other Node major or on an npm that isn't 11.x.
 
 To run the website with real data, follow **[Client: Running locally](client/README.md#running-locally)**. It walks through starting the API alongside the site. To work on the API or the data pipeline on their own, see the [Server README](server/README.md) or the [ETL README](etl/README.md).
 
