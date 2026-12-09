@@ -1,7 +1,494 @@
+/* Global base styles: typography, colors, and box-sizing reset. */
 :root {
   text-rendering: optimizeLegibility;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #091f2f;
+  background: #f7f7f7;
 }
 
 body {
   margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Page shell for the Decide flow. */
+.decision-page {
+  min-height: 100vh;
+  background: #f7f7f7;
+}
+
+/* City of Boston masthead (utility bar + main header row). */
+.city-header {
+  background: #091f2f;
+  color: white;
+  text-align: center;
+}
+
+.city-utility {
+  min-height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 10px;
+}
+
+.city-utility a {
+  color: #8fd3ff;
+}
+
+.city-main {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  background: #091f2f;
+}
+
+.menu-button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: #d22d27;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-button span {
+  width: 20px;
+  height: 2px;
+  background: white;
+}
+
+.bos-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-left: 10px;
+  color: white;
+  border-bottom: 5px solid #fb4d42;
+  font-size: 44px;
+  line-height: 42px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.language-button,
+.search-button {
+  border: 0;
+  background: transparent;
+  color: #091f2f;
+  height: 66px;
+  margin-left: auto;
+  padding: 0 12px;
+  background: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.search-button {
+  width: 48px;
+  margin-left: 0;
+  color: #d22d27;
+  font-size: 34px;
+  line-height: 1;
+}
+
+/* Main white content card that holds each decision page. */
+.decision-panel {
+  width: min(390px, calc(100% - 32px));
+  margin: 0 auto 48px;
+  background: white;
+  box-shadow: 0 1px 5px rgba(9, 31, 47, 0.08);
+  padding: 38px 32px 0;
+}
+
+/* Shared page/heading typography and the thick "title rule" dividers. */
+.decision-title,
+.reuse-heading h1 {
+  margin: 0;
+  text-transform: uppercase;
+  font-size: 24px;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+}
+
+.decision-intro {
+  max-width: 310px;
+  margin: 22px 0 18px;
+  color: #78787a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.title-rule,
+.section-rule,
+.divider {
+  height: 1px;
+  width: 100%;
+  background: #d8d8d8;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.title-rule::before,
+.section-rule::before {
+  content: '';
+  display: block;
+  width: 70%;
+  height: 4px;
+  background: #091f2f;
+  transform: translateY(-2px);
+}
+
+.section-heading {
+  margin: 0 0 10px;
+  font-size: 17px;
+  text-transform: uppercase;
+}
+
+.section-rule {
+  margin-bottom: 18px;
+}
+
+.section-rule::before {
+  width: 100%;
+  height: 3px;
+  background: #091f2f;
+}
+
+.decision-section {
+  margin-top: 30px;
+}
+
+.field-label,
+.field-help {
+  display: block;
+  color: #78787a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.text-input {
+  width: 100%;
+  height: 48px;
+  margin-top: 12px;
+  border: 2px solid #091f2f;
+  border-radius: 0;
+  padding: 0 13px;
+  color: #091f2f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+}
+
+/* Service-type choice cards on the Decide landing page. */
+.choice-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.choice-card {
+  min-height: 94px;
+  border: 1px solid #bfc0c2;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  color: #091f2f;
+  text-decoration: none;
+  transition: border-color 150ms, transform 150ms;
+}
+
+.choice-card:hover,
+.choice-card:focus-visible {
+  border-color: #1871bd;
+  transform: translateY(-1px);
+}
+
+.choice-card-title {
+  color: #1871bd;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.choice-card-description {
+  color: #78787a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* Back link + page heading used by the Reuse/Recycle/Join sub-pages. */
+.reuse-heading {
+  position: relative;
+}
+
+.back-link {
+  display: block;
+  height: 24px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.back-link a {
+  color: #1871bd;
+  text-decoration: none;
+}
+
+.reuse-heading h1 {
+  margin-bottom: 18px;
+}
+
+.reuse-heading + .title-rule {
+  margin-top: 0;
+}
+
+.item-summary {
+  margin: 0 0 16px;
+  color: #78787a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+}
+
+.item-summary strong {
+  color: #091f2f;
+}
+
+.reuse-intro {
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+
+/* Question form shared by the Reuse/Recycle/Join decision pages. */
+.reuse-form fieldset {
+  border: 0;
+  border-bottom: 1px solid #d8d8d8;
+  margin: 0;
+  padding: 20px 0 24px;
+}
+
+.reuse-form legend {
+  width: 100%;
+  margin-bottom: 16px;
+  color: #78787a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.reuse-form legend em {
+  color: #d22d27;
+}
+
+.question-number {
+  font-style: italic;
+}
+
+.reuse-choice-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.reuse-choice {
+  position: relative;
+  min-height: 82px;
+  border: 1px solid #bfc0c2;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  cursor: pointer;
+}
+
+.reuse-choice.selected {
+  border: 2px solid #1871bd;
+  padding: 15px;
+}
+
+.reuse-choice input,
+.radio-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.reuse-choice strong {
+  display: block;
+  color: #1871bd;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+
+.reuse-choice small {
+  display: block;
+  color: #78787a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* Custom radio "mark" and selected-state styling for choice options. */
+.radio-mark {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border: 3px solid #091f2f;
+  border-radius: 50%;
+  margin-top: 1px;
+  position: relative;
+}
+
+.radio-option {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #091f2f;
+  font-family: Georgia, 'Times New Roman', serif;
+  cursor: pointer;
+}
+
+.radio-option:has(input:checked) .radio-mark,
+.reuse-choice:has(input:checked) .radio-mark {
+  border-color: #1871bd;
+}
+
+.radio-option:has(input:checked) .radio-mark::after,
+.reuse-choice:has(input:checked) .radio-mark::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: #1871bd;
+}
+
+/* Distance number input and its label. */
+.distance-control {
+  display: block;
+  color: #091f2f;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.distance-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  text-transform: none;
+  font-weight: 400;
+}
+
+.distance-input input {
+  width: 92px;
+  height: 44px;
+  border: 2px solid #091f2f;
+  border-radius: 0;
+  padding: 0 10px;
+  text-align: center;
+  color: #091f2f;
+  font-size: 16px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 14px;
+  padding: 24px 0 28px;
+}
+
+.join-faq {
+  margin: 0 -32px;
+  padding: 28px 32px;
+  background: #f1f1f1;
+}
+
+.join-faq .section-heading {
+  line-height: 1.2;
+}
+
+.join-faq details {
+  margin-top: 8px;
+  background: white;
+  color: #1871bd;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.join-faq summary {
+  padding: 16px;
+  cursor: pointer;
+  font-style: italic;
+}
+
+.join-faq details p {
+  margin: 0;
+  padding: 0 16px 16px;
+  color: #091f2f;
+  line-height: 1.45;
+}
+
+/* Primary/outline buttons and the dark city footer. */
+.button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #1871bd;
+  padding: 0 18px;
+  color: #1871bd;
+  background: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.button-primary {
+  border-color: #1871bd;
+  background: #1871bd;
+  color: white;
+}
+
+.bos-footer {
+  min-height: 105px;
+  margin: 0 -32px;
+  background: #091f2f;
+  display: flex;
+  align-items: center;
+  padding: 20px 32px;
+}
+
+.footer-logo {
+  width: 48px;
+  height: 48px;
+  border-bottom: 5px solid #fb4d42;
+  color: white;
+  font-size: 44px;
+  line-height: 42px;
+  font-weight: 800;
+}
+
+/* Expand the content column on wider viewports. */
+@media (min-width: 700px) {
+  .decision-panel {
+    width: 420px;
+  }
+
+  .city-main {
+    width: 420px;
+    margin: 0 auto;
+  }
 }
