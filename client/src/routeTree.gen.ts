@@ -16,6 +16,10 @@ import { Route as DecideIndexRouteImport } from './pages/decide/index'
 import { Route as DevPrototypeFolderExampleIndexRouteImport } from './pages/dev/prototype-folder-example/index'
 import { Route as DevFuzzySearchIndexRouteImport } from './pages/dev/fuzzy-search/index'
 import { Route as DecideServiceTypeIndexRouteImport } from './pages/decide/service-type/index'
+import { Route as DecideReuseIndexRouteImport } from './pages/decide/reuse/index'
+import { Route as DecideRepairIndexRouteImport } from './pages/decide/repair/index'
+import { Route as DecideRecycleIndexRouteImport } from './pages/decide/recycle/index'
+import { Route as DecideJoinIndexRouteImport } from './pages/decide/join/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,12 +57,36 @@ const DecideServiceTypeIndexRoute = DecideServiceTypeIndexRouteImport.update({
   path: '/decide/service-type/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DecideReuseIndexRoute = DecideReuseIndexRouteImport.update({
+  id: '/decide/reuse/',
+  path: '/decide/reuse/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecideRepairIndexRoute = DecideRepairIndexRouteImport.update({
+  id: '/decide/repair/',
+  path: '/decide/repair/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecideRecycleIndexRoute = DecideRecycleIndexRouteImport.update({
+  id: '/decide/recycle/',
+  path: '/decide/recycle/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecideJoinIndexRoute = DecideJoinIndexRouteImport.update({
+  id: '/decide/join/',
+  path: '/decide/join/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/decide/': typeof DecideIndexRoute
   '/dev/': typeof DevIndexRoute
   '/search/': typeof SearchIndexRoute
+  '/decide/join/': typeof DecideJoinIndexRoute
+  '/decide/recycle/': typeof DecideRecycleIndexRoute
+  '/decide/repair/': typeof DecideRepairIndexRoute
+  '/decide/reuse/': typeof DecideReuseIndexRoute
   '/decide/service-type/': typeof DecideServiceTypeIndexRoute
   '/dev/fuzzy-search/': typeof DevFuzzySearchIndexRoute
   '/dev/prototype-folder-example/': typeof DevPrototypeFolderExampleIndexRoute
@@ -68,6 +96,10 @@ export interface FileRoutesByTo {
   '/decide': typeof DecideIndexRoute
   '/dev': typeof DevIndexRoute
   '/search': typeof SearchIndexRoute
+  '/decide/join': typeof DecideJoinIndexRoute
+  '/decide/recycle': typeof DecideRecycleIndexRoute
+  '/decide/repair': typeof DecideRepairIndexRoute
+  '/decide/reuse': typeof DecideReuseIndexRoute
   '/decide/service-type': typeof DecideServiceTypeIndexRoute
   '/dev/fuzzy-search': typeof DevFuzzySearchIndexRoute
   '/dev/prototype-folder-example': typeof DevPrototypeFolderExampleIndexRoute
@@ -78,6 +110,10 @@ export interface FileRoutesById {
   '/decide/': typeof DecideIndexRoute
   '/dev/': typeof DevIndexRoute
   '/search/': typeof SearchIndexRoute
+  '/decide/join/': typeof DecideJoinIndexRoute
+  '/decide/recycle/': typeof DecideRecycleIndexRoute
+  '/decide/repair/': typeof DecideRepairIndexRoute
+  '/decide/reuse/': typeof DecideReuseIndexRoute
   '/decide/service-type/': typeof DecideServiceTypeIndexRoute
   '/dev/fuzzy-search/': typeof DevFuzzySearchIndexRoute
   '/dev/prototype-folder-example/': typeof DevPrototypeFolderExampleIndexRoute
@@ -89,6 +125,10 @@ export interface FileRouteTypes {
     | '/decide/'
     | '/dev/'
     | '/search/'
+    | '/decide/join/'
+    | '/decide/recycle/'
+    | '/decide/repair/'
+    | '/decide/reuse/'
     | '/decide/service-type/'
     | '/dev/fuzzy-search/'
     | '/dev/prototype-folder-example/'
@@ -98,6 +138,10 @@ export interface FileRouteTypes {
     | '/decide'
     | '/dev'
     | '/search'
+    | '/decide/join'
+    | '/decide/recycle'
+    | '/decide/repair'
+    | '/decide/reuse'
     | '/decide/service-type'
     | '/dev/fuzzy-search'
     | '/dev/prototype-folder-example'
@@ -107,6 +151,10 @@ export interface FileRouteTypes {
     | '/decide/'
     | '/dev/'
     | '/search/'
+    | '/decide/join/'
+    | '/decide/recycle/'
+    | '/decide/repair/'
+    | '/decide/reuse/'
     | '/decide/service-type/'
     | '/dev/fuzzy-search/'
     | '/dev/prototype-folder-example/'
@@ -117,6 +165,10 @@ export interface RootRouteChildren {
   DecideIndexRoute: typeof DecideIndexRoute
   DevIndexRoute: typeof DevIndexRoute
   SearchIndexRoute: typeof SearchIndexRoute
+  DecideJoinIndexRoute: typeof DecideJoinIndexRoute
+  DecideRecycleIndexRoute: typeof DecideRecycleIndexRoute
+  DecideRepairIndexRoute: typeof DecideRepairIndexRoute
+  DecideReuseIndexRoute: typeof DecideReuseIndexRoute
   DecideServiceTypeIndexRoute: typeof DecideServiceTypeIndexRoute
   DevFuzzySearchIndexRoute: typeof DevFuzzySearchIndexRoute
   DevPrototypeFolderExampleIndexRoute: typeof DevPrototypeFolderExampleIndexRoute
@@ -173,6 +225,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DecideServiceTypeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/decide/reuse/': {
+      id: '/decide/reuse/'
+      path: '/decide/reuse'
+      fullPath: '/decide/reuse/'
+      preLoaderRoute: typeof DecideReuseIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decide/repair/': {
+      id: '/decide/repair/'
+      path: '/decide/repair'
+      fullPath: '/decide/repair/'
+      preLoaderRoute: typeof DecideRepairIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decide/recycle/': {
+      id: '/decide/recycle/'
+      path: '/decide/recycle'
+      fullPath: '/decide/recycle/'
+      preLoaderRoute: typeof DecideRecycleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decide/join/': {
+      id: '/decide/join/'
+      path: '/decide/join'
+      fullPath: '/decide/join/'
+      preLoaderRoute: typeof DecideJoinIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -181,6 +261,10 @@ const rootRouteChildren: RootRouteChildren = {
   DecideIndexRoute: DecideIndexRoute,
   DevIndexRoute: DevIndexRoute,
   SearchIndexRoute: SearchIndexRoute,
+  DecideJoinIndexRoute: DecideJoinIndexRoute,
+  DecideRecycleIndexRoute: DecideRecycleIndexRoute,
+  DecideRepairIndexRoute: DecideRepairIndexRoute,
+  DecideReuseIndexRoute: DecideReuseIndexRoute,
   DecideServiceTypeIndexRoute: DecideServiceTypeIndexRoute,
   DevFuzzySearchIndexRoute: DevFuzzySearchIndexRoute,
   DevPrototypeFolderExampleIndexRoute: DevPrototypeFolderExampleIndexRoute,
