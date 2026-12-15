@@ -32,13 +32,26 @@ const recycleChoices = [
     title: 'Find a take-back program',
     description: 'Look for a manufacturer or retailer that accepts the item.',
   },
-]
+] as const
+
+// Material categories the user can pick from.
+const materials = [
+  { value: 'mixed', label: 'I am not sure or it is made from several materials.' },
+  { value: 'paper', label: 'Paper or cardboard.' },
+  { value: 'plastic', label: 'Plastic or packaging.' },
+  { value: 'metal', label: 'Metal or glass.' },
+  { value: 'electronic', label: 'Electronic equipment or batteries.' },
+  { value: 'hazardous', label: 'Paint, chemicals, or another hazardous material.' },
+] as const
+
+type RecycleChoice = (typeof recycleChoices)[number]['value']
+type Material = (typeof materials)[number]['value']
 
 // Collects recycling preferences and forwards them to /search as query params.
 function RecyclePage() {
   const { item } = Route.useSearch()
-  const [recycleChoice, setRecycleChoice] = useState('')
-  const [material, setMaterial] = useState('')
+  const [recycleChoice, setRecycleChoice] = useState<RecycleChoice | ''>('')
+  const [material, setMaterial] = useState<Material | ''>('')
   const [distance, setDistance] = useState('5')
 
   return (
@@ -116,14 +129,7 @@ function RecyclePage() {
               <span className="question-number">2.</span>
               What is the item made of? <em>*</em>
             </legend>
-            {[
-              ['mixed', 'I am not sure or it is made from several materials.'],
-              ['paper', 'Paper or cardboard.'],
-              ['plastic', 'Plastic or packaging.'],
-              ['metal', 'Metal or glass.'],
-              ['electronic', 'Electronic equipment or batteries.'],
-              ['hazardous', 'Paint, chemicals, or another hazardous material.'],
-            ].map(([value, label]) => (
+            {materials.map(({ value, label }) => (
               <label className="radio-option" key={value}>
                 <input
                   type="radio"

@@ -28,12 +28,22 @@ const waysToJoin = [
     title: 'Connect with the community',
     description: 'Meet people and organizations working to reduce waste.',
   },
-]
+] as const
+
+// Formats of opportunity the user can prefer.
+const eventFormats = [
+  { value: 'in-person', label: 'In-person activities.' },
+  { value: 'online', label: 'Online activities.' },
+  { value: 'either', label: 'Either is fine.' },
+] as const
+
+type Interest = (typeof waysToJoin)[number]['value']
+type EventFormat = (typeof eventFormats)[number]['value']
 
 // Collects community interests and forwards them to /search, plus an FAQ section.
 function JoinPage() {
-  const [interest, setInterest] = useState('')
-  const [format, setFormat] = useState('')
+  const [interest, setInterest] = useState<Interest | ''>('')
+  const [format, setFormat] = useState<EventFormat | ''>('')
   const [distance, setDistance] = useState('5')
 
   return (
@@ -109,11 +119,7 @@ function JoinPage() {
               <span className="question-number">2.</span>
               What kind of opportunity works for you? <em>*</em>
             </legend>
-            {[
-              ['in-person', 'In-person activities.'],
-              ['online', 'Online activities.'],
-              ['either', 'Either is fine.'],
-            ].map(([value, label]) => (
+            {eventFormats.map(({ value, label }) => (
               <label className="radio-option" key={value}>
                 <input
                   type="radio"

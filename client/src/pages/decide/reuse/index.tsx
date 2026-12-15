@@ -32,13 +32,23 @@ const reuseChoices = [
     title: 'Buy secondhand',
     description: 'Look for thrift stores, consignment shops, or reuse centers.',
   },
-]
+] as const
+
+// What matters most to the user when reusing an item.
+const priorities = [
+  { value: 'community', label: 'Helping someone in my community.' },
+  { value: 'money', label: 'Saving money.' },
+  { value: 'convenience', label: 'Convenience and availability.' },
+] as const
+
+type ReuseChoice = (typeof reuseChoices)[number]['value']
+type Priority = (typeof priorities)[number]['value']
 
 // Collects reuse preferences and forwards them to /search as query params.
 function ReusePage() {
   const { item } = Route.useSearch()
-  const [reuseChoice, setReuseChoice] = useState('')
-  const [priority, setPriority] = useState('')
+  const [reuseChoice, setReuseChoice] = useState<ReuseChoice | ''>('')
+  const [priority, setPriority] = useState<Priority | ''>('')
   const [distance, setDistance] = useState('5')
 
   return (
@@ -116,11 +126,7 @@ function ReusePage() {
               <span className="question-number">2.</span>
               What matters most to you? <em>*</em>
             </legend>
-            {[
-              ['community', 'Helping someone in my community.'],
-              ['money', 'Saving money.'],
-              ['convenience', 'Convenience and availability.'],
-            ].map(([value, label]) => (
+            {priorities.map(({ value, label }) => (
               <label className="radio-option" key={value}>
                 <input
                   type="radio"
