@@ -1,0 +1,3 @@
+*.sh text eol=lf
+prototype text eol=lf
+Dockerfile text eol=lf

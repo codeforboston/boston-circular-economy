@@ -1,0 +1,125 @@
+# etl/src/etl/jobs/merged_to_sqlite.py
+
+## Purpose
+
+Load the merged output into the SQLite locations/services tables.
+
+Reads ``data/output/locations.json`` (the merged store, written by the
+pulled-in ``merge_process_to_local`` job) and upserts each location
+into the ``locations`` / ``services`` tables. This is the write path
+the flows build on, and it replaces ``etl/import_samples.py``.
+
+Run (from the worktree root, against a COPY first — never the worktree
+dev.db directly)::
+
+    cp dev.db /tmp/rebuilt.db
+    PYTHONPATH=etl/src:packages/contracts/src:packages/data-store/src \
+      ETL_DATA_DIR=data /tmp/etl-venv/bin/python \
+      -m etl.jobs.merged_to_sqlite --db /tmp/rebuilt.db
+
+Rules:
+- Upsert on (data_source, data_source_id), the tables' unique key. The
+  key is the merged location's preferred source (first in
+  `sources`, Google first) — a stable lookup key, not a claim that
+  the place came from that source alone. A row already in the DB
+  keeps its id, so activities and registrations that point at it
+  keep working; a new row gets a fresh id.
+- Provenance (S8.8, Issue #100 option 2 — the join table): the
+  `location_sources` table holds one row per source record merged
+  into a location, so the full `sources` list lives in the tables,
+  not only on the model. The preferred source needs no marker: it
+  is the source that matches the location row's own
+  (data_source, data_source_id) key. Adding a source later is one
+  INSERT — no schema change, no new column, no migration. The
+  write is additive only (INSERT OR IGNORE, never DELETE): a
+  rebuild never erases a reviewed link, and removing a link is a
+  deliberate edit, not a rebuild side effect. The server migration
+  carries the same table shape plus a backfill of each location's
+  own source, so every row traces to at least one source.
+- A merged location whose source is already claimed stays merged:
+  before inserting a new row, the job checks every source in the
+  merged location against `location_sources` (and the locations
+  table itself) — if any source already belongs to a location, the
+  merged location is re-merged into that location instead of
+  becoming a second row, and its sources are added to that
+  location's provenance. The stored row's fields and services are
+  left alone in that case: the stored row is the reviewed
+  survivor, and the merged output's view of the claimed source is
+  partial — it never saw the other side of the merge. This is what
+  preserves the two reviewed Goodwill merges (OSM
+  `osm-node-3400360738` into Google row 137, OSM
+  `osm-node-3400368765` into Google row 127): the merged output
+  still lists both OSM nodes as single-source places, so without
+  the claim check a rebuild would re-add them as rows 6 and 7.
+- Only changed fields are written, and only then does updated_at move.
+  Re-running the job on the same input adds no rows and changes
+  nothing — that is the idempotency check.
+- Services for an upserted location are replaced by the merged union,
+  deduped on (activity, item_category). cost_tier is kept: a service
+  key the location already has keeps the tier it already has; a new
+  key gets the tier derived from its activity, by the same rule as
+  the server migration (repair_paid / resale_buy / renting are paid;
+  repair_free / donation_drop / donation_pick are free; anything else
+  stays NULL, which the client reads as "cost to confirm"). `recycle`
+  carries no tier yet: the data holds no cost signal for it, so it
+  stays NULL rather than being called free.
+- rating / review_count are written from the merged model when it
+  carries them (a Google rating, as a pair). A merged location with
+  no rating leaves the stored rating alone: no signal must not erase
+  a value already in the DB.
+- Nothing is ever deleted: a location in the DB but not in the merged
+  output stays put (the Google rows and the mock row are not in the
+  merged output today, and they must survive a rebuild).
+
+## Why it exists
+
+It holds one part of the data pipeline layer in one place.
+One file, one job, keeps change small and review fast.
+Why not fold it into a neighbour: the seam would hide,
+and two jobs in one file change for two reasons.
+
+## Summary
+
+- Layer: data pipeline
+- Lines: 383
+- Complexity: medium (30 branch words)
+- Seam or schema touched: none named
+
+## Key exports
+
+- `_write_provenance`
+- `_claimed_location`
+- `cost_tier_for`
+- `_location_values`
+- `_same`
+- `sync`
+- `main`
+
+## Depends on
+
+- `__future__`
+- `argparse`
+- `contracts.domain`
+- `data_store`
+- `os`
+- `pathlib`
+- `sqlite3`
+
+## Depended on by
+
+- No source file imports it by a relative path.
+## Failure modes
+
+- An import it needs is renamed: the build fails at once, in the open.
+- Its exports change shape: callers on the right break first.
+
+## Test that covers it
+
+- No direct test file imports it.
+
+## Change risk
+
+- 0 file(s) depend on it. Small blast radius.
+
+Generated by scripts/generate_file_docs.py. Do not edit by hand.
+Edit the doc comment in the source, then run npm run docs:generate.

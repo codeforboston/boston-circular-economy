@@ -55,3 +55,11 @@ All contributors are expected to follow the Code for Boston [Code of Conduct](ht
 ## License
 
 [MIT](LICENSE)
+
+## Run with Docker
+
+Run your own copy of the prototype on your computer:
+
+    ./prototype start
+
+First time, or Docker not installed? Read docs/docker.md.

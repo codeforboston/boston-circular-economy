@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+# Run your own copy of the Boston Circular Economy prototype.
+# Issue #150. Builds from the code in this folder.
+#
+#   ./prototype start        build and start, print the address
+#   ./prototype stop         stop it (your data is kept)
+#   ./prototype status       show what is running and from what code
+#   ./prototype logs         show what the prototype says
+#   ./prototype check        test that it works, not only that it starts
+#   ./prototype reset-data   back up your data, then start fresh
+#
+# Raw Docker commands sit under each step in docs/docker.md.
+set -u
+cd "$(dirname "$0")"
+PORT="${PROTOTYPE_PORT:-8080}"
+URL="http://localhost:$PORT"
+
+need_docker() {
+  if ! command -v docker >/dev/null 2>&1; then
+    echo "Docker is not installed on this computer."
+    echo "Install it first. Steps per system: docs/docker.md"
+    echo "Then run ./prototype start again."
+    exit 1
+  fi
+  if ! docker info >/dev/null 2>&1; then
+    echo "Docker is installed but not running."
+    echo "Open Docker Desktop. Wait until it says it is running."
+    echo "Then run ./prototype start again."
+    exit 1
+  fi
+  if ! docker compose version >/dev/null 2>&1; then
+    echo "Docker Compose is missing or too old."
+    echo "Update Docker Desktop, then run ./prototype start again."
+    exit 1
+  fi
+}
+
+wait_ready() {
+  for _ in $(seq 1 60); do
+    if curl -fs "$URL/ping" >/dev/null 2>&1; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
+
+case "${1:-}" in
+  start)
+    need_docker
+    echo "Building the prototype from your latest code in this folder..."
+    if ! PROTOTYPE_PORT="$PORT" docker compose up --build -d; then
+      echo ""
+      echo "The prototype did not start."
+      echo "If the message above says the port is already in use,"
+      echo "another program is using port $PORT. Pick a free port:"
+      echo "  PROTOTYPE_PORT=8081 ./prototype start"
+      echo "If the build could not download, check your internet"
+      echo "connection. The build needs it. Running needs it only"
+      echo "for the map background."
+      exit 1
+    fi
+    echo "Waiting for the prototype to answer..."
+    if wait_ready; then
+      echo ""
+      echo "Your prototype is running:  $URL"
+      echo "Stop it with:               ./prototype stop"
+    else
+      echo "The prototype started but did not answer on port $PORT."
+      echo "See what it says with: ./prototype logs"
+      exit 1
+    fi
+    ;;
+  stop)
+    need_docker
+    docker compose down
+    echo "Stopped. Your data is kept."
+    ;;
+  status)
+    need_docker
+    docker compose ps
+    echo "Code in this folder:"
+    git rev-parse --short HEAD 2>/dev/null | sed 's/^/  commit: /' || echo "  commit: unknown (no git)"
+    if [ -n "$(git status --porcelain 2>/dev/null)" ]; then
+      echo "  changed files: yes (a rebuild picks them up)"
+    else
+      echo "  changed files: no"
+    fi
+    if curl -fs "$URL/ping" >/dev/null 2>&1; then
+      echo "Answering at $URL"
+    else
+      echo "Not answering at $URL"
+    fi
+    ;;
+  logs)
+    need_docker
+    docker compose logs -f
+    ;;
+  check)
+    need_docker
+    fail=0
+    check_url() {
+      if curl -fs "$2" >/dev/null 2>&1; then echo "ok    $1"; else echo "FAIL  $1  ($2)"; fail=1; fi
+    }
+    check_url "landing page" "$URL/"
+    check_url "search page" "$URL/search?zipcode=02131&radius=5&category=electronics&service-type=repair"
+    count="$(curl -fs "$URL/api/v1/locations" 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print(len(d if isinstance(d,list) else d.get("locations",[])))' 2>/dev/null || echo 0)"
+    if [ "$count" -gt 0 ] 2>/dev/null; then echo "ok    locations list ($count records)"; else echo "FAIL  locations list"; fail=1; fi
+    echo "Note: a fresh start holds 147 records. Your edits change the count."
+    exit $fail
+    ;;
+  reset-data)
+    need_docker
+    echo "This removes your saved prototype data."
+    echo "A backup is saved first, in this folder."
+    printf "Type yes to continue: "
+    read -r answer
+    if [ "$answer" != "yes" ]; then echo "Nothing was changed."; exit 0; fi
+    backup="prototype-data-backup-$(date +%Y%m%d-%H%M%S).db"
+    docker compose run --rm --no-deps prototype sh -c 'cat /app/data/dev.db' > "$backup" 2>/dev/null \
+      && echo "Backup saved: $backup" || echo "No saved data found to back up."
+    docker compose down -v
+    echo "Data reset. Run ./prototype start for a fresh copy."
+    ;;
+  *)
+    echo "Usage: ./prototype start|stop|status|logs|check|reset-data"
+    echo "First time here? Read docs/docker.md"
+    exit 1
+    ;;
+esac
