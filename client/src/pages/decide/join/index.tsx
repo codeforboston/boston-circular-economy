@@ -100,6 +100,7 @@ function JoinPage() {
                   <input
                     type="radio"
                     name="interest"
+                    required
                     value={way.value}
                     checked={interest === way.value}
                     onChange={() => setInterest(way.value)}
@@ -124,6 +125,7 @@ function JoinPage() {
                 <input
                   type="radio"
                   name="format"
+                  required
                   value={value}
                   checked={format === value}
                   onChange={() => setFormat(value)}

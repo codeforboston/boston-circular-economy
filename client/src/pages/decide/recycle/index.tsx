@@ -110,6 +110,7 @@ function RecyclePage() {
                   <input
                     type="radio"
                     name="recycle-choice"
+                    required
                     value={choice.value}
                     checked={recycleChoice === choice.value}
                     onChange={() => setRecycleChoice(choice.value)}

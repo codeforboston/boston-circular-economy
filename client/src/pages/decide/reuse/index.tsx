@@ -107,6 +107,7 @@ function ReusePage() {
                   <input
                     type="radio"
                     name="reuse-choice"
+                    required
                     value={choice.value}
                     checked={reuseChoice === choice.value}
                     onChange={() => setReuseChoice(choice.value)}
@@ -131,6 +132,7 @@ function ReusePage() {
                 <input
                   type="radio"
                   name="priority"
+                  required
                   value={value}
                   checked={priority === value}
                   onChange={() => setPriority(value)}
