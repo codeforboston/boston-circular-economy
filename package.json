@@ -5,6 +5,11 @@
     "client"
   ],
   "scripts": {
-    "dev": "npm run dev -w client"
+    "dev": "npm run dev -w client",
+    "docs:generate": "typedoc && python3 scripts/generate_file_docs.py"
+  },
+  "devDependencies": {
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.12.0"
   }
 }

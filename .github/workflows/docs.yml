@@ -1,0 +1,50 @@
+# Per-file documentation check. Issue #150.
+#
+# Regenerates the doc entries and fails when they are stale
+# or a source file lacks an entry.
+# Fix a failure with: npm run docs:generate
+# Then commit the regenerated docs with your change.
+#
+# Check-only, no auto-commit. Why not auto-commit: a bot commit
+# in a person's name hides who changed the docs, and it can
+# fight the author's next push. The author regenerates instead.
+# No attribution is added by this workflow.
+name: Documentation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install
+        run: npm ci --ignore-scripts
+      - name: Regenerate documentation
+        run: npm run docs:generate
+      - name: Coverage must be complete
+        run: |
+          grep -q "Missing: 0" docs/COVERAGE.md || {
+            echo "A source file lacks a doc entry."
+            echo "Run: npm run docs:generate"
+            exit 1
+          }
+      - name: Documentation must not be stale
+        run: |
+          if [ -n "$(git status --porcelain docs/)" ]; then
+            echo "Documentation is stale."
+            echo "Run: npm run docs:generate"
+            echo "Then commit the regenerated docs."
+            git status --short docs/
+            exit 1
+          fi

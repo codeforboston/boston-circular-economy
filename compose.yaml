@@ -1,0 +1,18 @@
+# Boston Circular Economy prototype. Issue #150.
+# Plain command: ./prototype start
+# Raw command:   docker compose up --build -d
+services:
+  prototype:
+    build:
+      context: .
+      target: prototype
+    image: circular-economy:local
+    ports:
+      # This computer only. Change the port with PROTOTYPE_PORT.
+      - "127.0.0.1:${PROTOTYPE_PORT:-8080}:8080"
+    volumes:
+      # Your own copy of the listing data. Seeded on first start.
+      # Kept across rebuilds. Reset with ./prototype reset-data.
+      - prototype-data:/app/data
+volumes:
+  prototype-data:

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="142" font-family="sans-serif" font-size="12">
+<rect x="300" y="53" width="160" height="36" fill="#091f2f"/><text x="380" y="75" fill="#fff" text-anchor="middle">sheetHeights.test.ts</text>
+<rect x="10" y="16" width="200" height="28" fill="#ecf4fa" stroke="#1871bd"/><text x="18" y="34">./sheetHeights</text><line x1="210" y1="30" x2="300" y2="71" stroke="#1871bd"/>
+<rect x="10" y="50" width="200" height="28" fill="#ecf4fa" stroke="#1871bd"/><text x="18" y="68">../decision/resultSummary</text><line x1="210" y1="64" x2="300" y2="71" stroke="#1871bd"/>
+<rect x="10" y="84" width="200" height="28" fill="#ecf4fa" stroke="#1871bd"/><text x="18" y="102">../decision/journeyState</text><line x1="210" y1="98" x2="300" y2="71" stroke="#1871bd"/>
+</svg>

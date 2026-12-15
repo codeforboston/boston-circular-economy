@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="176" font-family="sans-serif" font-size="12">
+<rect x="300" y="70" width="160" height="36" fill="#091f2f"/><text x="380" y="92" fill="#fff" text-anchor="middle">index.ts</text>
+<rect x="10" y="16" width="200" height="28" fill="#ecf4fa" stroke="#1871bd"/><text x="18" y="34">./auth.types</text><line x1="210" y1="30" x2="300" y2="88" stroke="#1871bd"/>
+<rect x="10" y="50" width="200" height="28" fill="#ecf4fa" stroke="#1871bd"/><text x="18" y="68">./gamification.types</text><line x1="210" y1="64" x2="300" y2="88" stroke="#1871bd"/>
+<rect x="10" y="84" width="200" height="28" fill="#ecf4fa" stroke="#1871bd"/><text x="18" y="102">./profile.types</text><line x1="210" y1="98" x2="300" y2="88" stroke="#1871bd"/>
+<rect x="10" y="118" width="200" height="28" fill="#ecf4fa" stroke="#1871bd"/><text x="18" y="136">./admin.types</text><line x1="210" y1="132" x2="300" y2="88" stroke="#1871bd"/>
+</svg>
