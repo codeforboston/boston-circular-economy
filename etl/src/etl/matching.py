@@ -14,6 +14,48 @@ MAX_MATCH_DISTANCE_M = 150  # meters
 NAME_SIMILARITY_THRESHOLD = 90  # token_set_ratio, 0-100
 STREET_SIMILARITY_THRESHOLD = 90  # token_set_ratio, 0-100
 
+# USPS unit designators, minus floors: https://pe.usps.com/text/pub28/28apc_003.htm
+UNIT_DESIGNATORS = {
+    "APARTMENT",
+    "APT",
+    "BASEMENT",
+    "BSMT",
+    "BUILDING",
+    "BLDG",
+    "DEPARTMENT",
+    "DEPT",
+    "FRONT",
+    "FRNT",
+    "HANGER",
+    "HNGR",
+    "KEY",
+    "LOBBY",
+    "LBBY",
+    "LOT",
+    "LOWER",
+    "LOWR",
+    "OFFICE",
+    "OFC",
+    "PENTHOUSE",
+    "PH",
+    "PIER",
+    "REAR",
+    "ROOM",
+    "RM",
+    "SIDE",
+    "SLIP",
+    "SPACE",
+    "SPC",
+    "STOP",
+    "SUITE",
+    "STE",
+    "TRAILER",
+    "TRLR",
+    "UNIT",
+    "UPPER",
+    "UPPR",
+}
+
 
 class MatchTier(Enum):
     """Match tiers in priority order. First tier that fires wins."""
@@ -97,7 +139,8 @@ def normalize_street(raw_street: str | None) -> tuple[str, str | None] | None:
     Returns:
         Tuple of (street_line, unit_id) where street_line is the normalized street
         (e.g. "230 ELM ST") and unit_id is the extracted unit identifier if present
-        (e.g. "15" or "405" or "15A"), or None if no unit.
+        (e.g. "15" or "405" or "15A"), or None if there's no single clean unit
+        (see extract_unit_identifier).
         Returns None if input is None or normalization fails.
     """
     if not raw_street:
@@ -112,7 +155,7 @@ def normalize_street(raw_street: str | None) -> tuple[str, str | None] | None:
         line2 = normalized.get("address_line_2")
 
         # Extract unit identifier from line2 if present
-        unit_id = extract_unit_identifier(line2) if line2 else None
+        unit_id = extract_unit_identifier(line2)
 
         return (line1, unit_id)
     except Exception:
@@ -120,7 +163,7 @@ def normalize_street(raw_street: str | None) -> tuple[str, str | None] | None:
         return None
 
 
-def extract_unit_identifier(unit_str: str) -> str:
+def extract_unit_identifier(unit_str: str | None) -> str | None:
     """
     Extract unit identifier (number/letter), ignoring type keywords.
 
@@ -128,30 +171,26 @@ def extract_unit_identifier(unit_str: str) -> str:
     compare as equivalent. Preserves letter suffixes like "15A".
 
     Args:
-        unit_str: Unit designator string like "APT 15" or "STE 405".
+        unit_str: Unit string like "APT 15", "Ste. 405" or "160".
 
     Returns:
-        Just the identifier portion, e.g. "15" or "405" or "15A".
+        The unit's ID, e.g. "15", "405" or "15A", or None.
+
+    Assumes a unit is USPS designators plus at most one ID word. After
+    dropping designators and "#", "." and ",", the single word left is
+    taken as the ID, whatever it is. Anything else gives None and is
+    never compared: floors ("Fl 3" leaves two words, because floor words
+    are deliberately not in UNIT_DESIGNATORS), lists ("8, 9",
+    "33;34;42") and free text ("North Station").
     """
-    cleaned = unit_str.upper()
-    # Remove common unit type keywords
-    for keyword in [
-        "APT",
-        "APARTMENT",
-        "UNIT",
-        "STE",
-        "SUITE",
-        "RM",
-        "ROOM",
-        "FL",
-        "FLOOR",
-        "BLDG",
-        "BUILDING",
-        "#",
-    ]:
-        cleaned = cleaned.replace(keyword, "")
-    # Return normalized whitespace
-    return " ".join(cleaned.split())
+    if not unit_str or ";" in unit_str:
+        return None  # OSM separates multiple values with ";"
+
+    words = [w.strip("#.,") for w in unit_str.upper().split()]
+    ids = [w for w in words if w and w not in UNIT_DESIGNATORS]
+    if len(ids) != 1:
+        return None  # zero or several words left, so no single ID to compare
+    return ids[0]  # the one word left is taken as the unit's ID
 
 
 def names_are_similar(name1: str, name2: str) -> bool:
@@ -237,7 +276,7 @@ def evaluate_pair(
 
     Cascade order:
     1. PHONE: Same phone number (E.164 sets intersect)
-    2. ADDRESS: Same house number and similar street name
+    2. ADDRESS: Same house number, similar street name, and units don't differ
     3. NAME: Similar business names
 
     Args:
@@ -260,8 +299,10 @@ def evaluate_pair(
     result2 = normalize_street(loc2.address.street)
 
     if result1 and result2:
-        street1, unit_id1 = result1
-        street2, unit_id2 = result2
+        street1, street_unit1 = result1
+        street2, street_unit2 = result2
+        unit_id1 = extract_unit_identifier(loc1.address.unit) or street_unit1
+        unit_id2 = extract_unit_identifier(loc2.address.unit) or street_unit2
 
         # Extract house number (first token containing any digits)
         tokens1 = street1.split()

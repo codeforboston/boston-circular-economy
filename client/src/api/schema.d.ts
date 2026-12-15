@@ -68,6 +68,8 @@ export interface components {
         Address: {
             /** Street */
             street?: string | null;
+            /** Unit */
+            unit?: string | null;
             /** City */
             city?: string | null;
             /** State */
