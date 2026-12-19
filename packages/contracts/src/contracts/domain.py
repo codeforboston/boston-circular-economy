@@ -4,7 +4,8 @@ from pydantic import BaseModel
 
 
 class Address(BaseModel):
-    street: str | None = None
+    street: str | None = None  # House number and street, without the unit
+    unit: str | None = None  # Raw unit from data source
     city: str | None = None
     state: str | None = None
     postcode: str | None = None
@@ -57,7 +58,7 @@ class NormalizedLocation(BaseModel):
     """A source-specific record produced by a normalizer in etl."""
 
     # Source specific id
-    data_source_id: str 
+    data_source_id: str
     data_source: DataSource
     # Info
     name: str

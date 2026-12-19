@@ -123,6 +123,17 @@
             ],
             "title": "Street"
           },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
           "city": {
             "anyOf": [
               {
