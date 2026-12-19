@@ -49,3 +49,25 @@ jobs:
             echo "::error::client/src/api/openapi.json is out of date. Run 'npm run gen:api' in client/ and commit the updated openapi.json and schema.d.ts."
             exit 1
           }
+
+  check-client:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+          cache-dependency-path: ./package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint -w client
+
+      - name: Type-check and build
+        run: npm run build -w client
