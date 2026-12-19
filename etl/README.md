@@ -29,13 +29,32 @@ flowchart LR
 
 Each pipeline has a **Querier** that fetches raw data from a source and a **Normalizer** that maps it to the shared schema. The **DataStore** is shared across pipelines and handles persistence. Source snapshots retain `NormalizedLocation` records; the **MergeProcessor** converts them into final `Location` records for the application.
 
+## Choosing sources
+
+Both jobs take a `--sources` flag. Without it, they use OpenStreetMap only.
+
+```bash
+uv run scrape-to-local
+uv run merge-process-to-local
+```
+
+Google Places is for testing the merge process, not for production data. [Google's policies](https://developers.google.com/maps/documentation/places/web-service/policies) restrict storing place details such as names and addresses. Keep test runs in their own folder, and delete it when you finish. Run these from `etl/`, where git ignores `data/`:
+
+```bash
+export ETL_DATA_DIR=data/google-test
+uv run scrape-to-local --sources openstreetmap google_places
+uv run merge-process-to-local --sources openstreetmap google_places
+```
+
+Scraping Google Places also needs `GOOGLE_API_KEY`, a working normalizer, and at least one entry in `GOOGLE_PLACES_QUERY_ARGS`.
+
 ## Adding a pipeline
 
 1. Create a new directory under [`src/etl/sources/`](src/etl/sources/) for your source (e.g. `src/etl/sources/openstreetmap/`)
 2. Implement [`BaseQuerier`](src/etl/base/querier.py) in `querier.py` — `fetch()` should return a `list[RawLocation]`, handling pagination internally
 3. Implement [`BaseNormalizer`](src/etl/base/normalizer.py) in `normalizer.py` — `normalize()` should map each [`RawLocation`](src/etl/dtos.py) payload to a [`NormalizedLocation`](src/etl/dtos.py)
 4. Define what to search for in `queries.py`, which exports a `list[QueryArgs]`. See [Queries](#queries) below.
-5. Loop over that list in [`scrape_to_local.py`](src/etl/jobs/scrape_to_local.py), building a querier from each entry
+5. Loop over that list in [`scrape_to_local.py`](src/etl/jobs/scrape_to_local.py) when `--sources` includes your source, building a querier from each entry
 6. Add tests under [`tests/`](tests/), mirroring the source path (e.g. `tests/sources/openstreetmap/test_pipeline.py`)
 
 See [`src/etl/sources/openstreetmap/`](src/etl/sources/openstreetmap/) for a reference implementation.
