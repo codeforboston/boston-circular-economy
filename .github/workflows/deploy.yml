@@ -21,8 +21,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Build and deploy are separate jobs on purpose: separation gives time for deploy
-  # job to find built artifacts, avoiding intermittently fails with 'No artifacts 
+  # Build and deploy are separate jobs on purpose: separation gives time for the deploy
+  # job to find built artifacts, avoiding intermittently fails with 'No artifacts
   # named "github-pages" were found'.
   build:
     runs-on: ubuntu-latest
