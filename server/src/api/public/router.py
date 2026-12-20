@@ -1,6 +1,6 @@
 from config import DATA_DIR
 from data_store import LocalDataStore
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Query, status
 
 from .schema import FeedbackInput, SearchResponse, SearchResult
 
@@ -21,7 +21,9 @@ async def ping():
         }
     },
 )
-def search():
+def search(
+    zip: str | None = Query(default=None, pattern=r"^\d{5}$"),
+):
     data_store = LocalDataStore(DATA_DIR)
     try:
         locations = data_store.read_output_locations()
@@ -30,6 +32,9 @@ def search():
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Location data is not available yet.",
         )
+    if zip:
+        
+        locations = [loc for loc in locations if loc.address.postcode == zip]
     output = [SearchResult.from_location(location) for location in locations]
 
     return SearchResponse(results=output)
