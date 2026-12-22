@@ -52,3 +52,33 @@ def test_output_ids_distinguish_sources(tmp_path, make_location):
     )})[0] for source in DataSource]
     store.write_output_locations(locations)
     assert len({loc.id for loc in store.read_output_locations()}) == 2
+
+def test_merge_job_attaches_saved_service_claim(tmp_path, make_location, monkeypatch):
+    from contracts.domain import Activity, ItemCategory, Service, ServiceClaim
+
+    store = LocalDataStore(tmp_path)
+    tailor = make_location(
+        name="Example Tailor",
+        data_source=DataSource.OPENSTREETMAP,
+        data_source_id="node/123",
+        services=[],
+    )
+    store.write_source_snapshot(DataSource.OPENSTREETMAP, [tailor])
+    # On main, the merge job still expects both files. This one has no records.
+    store.write_source_snapshot(DataSource.GOOGLE_PLACES, [])
+    service = Service(activity=Activity.REPAIR_PAID, item_category=ItemCategory.CLOTHING)
+    store.write_service_claims([
+        ServiceClaim(
+            data_source=tailor.data_source,
+            data_source_id=tailor.data_source_id,
+            activity=service.activity,
+            item_category=service.item_category,
+        )
+    ])
+    monkeypatch.setenv("ETL_DATA_DIR", str(tmp_path))
+
+    main()
+
+    [listing] = store.read_output_locations()
+    assert listing.name == "Example Tailor"
+    assert listing.services == [service]
