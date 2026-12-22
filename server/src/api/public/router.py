@@ -4,6 +4,8 @@ from fastapi import APIRouter, HTTPException, status
 
 from .schema import FeedbackInput, SearchResponse, SearchResult
 
+from contracts.domain import Activity, ItemCategory
+
 router = APIRouter()
 
 
@@ -21,7 +23,12 @@ async def ping():
         }
     },
 )
-def search():
+
+
+def search(
+    activity: Activity | None = None,
+    item_category: ItemCategory | None = None,
+):
     data_store = LocalDataStore(DATA_DIR)
     try:
         locations = data_store.read_output_locations()
@@ -30,10 +37,20 @@ def search():
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Location data is not available yet.",
         )
+
+    if activity is not None or item_category is not None:
+        locations = [
+            location
+            for location in locations
+            if any(
+                (activity is None or service.activity == activity)
+                and (item_category is None or service.item_category == item_category)
+                for service in location.services
+            )
+        ]
+
     output = [SearchResult.from_location(location) for location in locations]
-
     return SearchResponse(results=output)
-
 
 @router.post(
     "/feedback",
