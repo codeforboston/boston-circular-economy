@@ -37,3 +37,25 @@ class FeedbackInput(BaseModel):
     message: str | None = Field(
         default=None, description="The feedback message from the user."
     )
+
+class ErrorResponse(BaseModel):
+    code: str = Field(
+        ...,
+        description="The error code representing the type of error."
+    )
+    message: str = Field(
+        ...,
+        description="A human-readable message describing the error."
+    )
+    request_id: str | None = Field(
+        default=None,
+        description="The unique identifier for the request that caused the error."
+    )
+    retryable: bool = Field(
+        default=False,
+        description="Indicates whether the error is retryable."
+    )
+    details: dict[str, str] | None = Field(
+        default=None,
+        description="Additional details about the error."
+    )
