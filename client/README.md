@@ -19,9 +19,10 @@ Client-side application for the Boston Circular Economy project.
 
 Pages that load data need the API running alongside the frontend.
 
-1. Install dependencies once, from the repo root:
+1. Install dependencies once, from the repo root, using the Node version in [`.nvmrc`](../.nvmrc):
 
    ```sh
+   nvm use      # or `nvm install` the first time
    npm install
    ```
 
