@@ -47,6 +47,14 @@ def search():
         status.HTTP_501_NOT_IMPLEMENTED: {
             "description": "Feedback submission is not implemented yet.",
             "model": ErrorResponse
+        },
+        status.HTTP_500_INTERNAL_SERVER_ERROR: {
+                "description": "Unexpected error.",
+                "model": ErrorResponse
+        },
+        status.HTTP_422_UNPROCESSABLE_CONTENT:{
+            "description": "Invalid input.",
+            "model": ErrorResponse
         }
     },
 )
