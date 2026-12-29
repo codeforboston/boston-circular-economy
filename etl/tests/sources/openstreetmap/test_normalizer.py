@@ -44,7 +44,8 @@ def test_complete_node_is_normalized(make_raw_osm_location):
         lat=42.36,
         lon=-71.06,
         address=Address(
-            street="12 Main Street Suite 4",
+            street="12 Main Street",
+            unit="Suite 4",
             city="Boston",
             state="MA",
             postcode="02114",
@@ -126,6 +127,24 @@ def test_street_without_housenumber(make_raw_osm_location):
 
     # Verify
     assert loc.address == Address(street="Main Street")
+
+
+def test_unit_list_is_stored_as_written(make_raw_osm_location):
+    # Setup
+    raw = make_raw_osm_location(
+        tags={
+            "name": "Shop",
+            "addr:housenumber": "12",
+            "addr:street": "Main Street",
+            "addr:unit": "33;34;42",
+        }
+    )
+
+    # Execute
+    [loc] = OpenStreetMapNormalizer().normalize([raw])
+
+    # Verify
+    assert loc.address == Address(street="12 Main Street", unit="33;34;42")
 
 
 def test_unit_without_street_is_dropped(make_raw_osm_location):

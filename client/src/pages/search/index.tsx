@@ -29,6 +29,7 @@ function SearchPage() {
           <li key={result.id}>
             {result.name}
             {result.address.street && ` — ${result.address.street}`}
+            {result.address.unit && `, ${result.address.unit}`}
           </li>
         ))}
       </ul>

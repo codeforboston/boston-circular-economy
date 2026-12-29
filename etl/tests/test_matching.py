@@ -6,6 +6,7 @@ from etl.matching import (
     STREET_SIMILARITY_THRESHOLD,
     MatchTier,
     evaluate_pair,
+    extract_unit_identifier,
     haversine_m,
     names_are_similar,
     normalize_phones,
@@ -176,6 +177,54 @@ class TestNormalizeStreet:
         assert street1.split()[-1] == "AVE"
         assert street2.split()[-1] == "ST"
         assert street3.split()[-1] == "RD"
+
+
+class TestExtractUnitIdentifier:
+    """Test unit ID extraction from a unit field or a street's unit line."""
+
+    @pytest.mark.parametrize(
+        ("unit", "expected"),
+        [
+            ("160", "160"),
+            ("101B", "101B"),
+            ("#2", "2"),
+            ("e", "E"),
+            ("Suite 100", "100"),
+            ("Suite 4,", "4"),
+            ("Ste. 200", "200"),
+            ("Office 3", "3"),
+            ("W20-557", "W20-557"),
+            ("Bldg A", "A"),
+        ],
+    )
+    def test_returns_id(self, unit, expected):
+        # Execute
+        result = extract_unit_identifier(unit)
+
+        # Verify
+        assert result == expected
+
+    @pytest.mark.parametrize(
+        "unit",
+        [
+            "Fl 3",
+            "2nd Floor",
+            "Floor G",
+            "8, 9",
+            "33;34;42",
+            "17 thru 20",
+            "North Station",
+            "Lobby",
+            "Rear",
+            None,
+        ],
+    )
+    def test_returns_none(self, unit):
+        # Execute
+        result = extract_unit_identifier(unit)
+
+        # Verify
+        assert result is None
 
 
 class TestNamesAreSimilar:
@@ -422,6 +471,63 @@ class TestEvaluatePair:
             contact=Contact(phone=None), address=Address(street="119 Braintree St")
         )
         assert evaluate_pair(loc1, loc2) == MatchTier.ADDRESS
+
+    def test_unit_field_is_compared_with_unit_in_street(self, make_location):
+        # Setup
+        loc1 = make_location(
+            name="Joe's Thrift",
+            contact=Contact(phone=None),
+            address=Address(street="339 Squire Road", unit="160"),
+        )
+        loc2 = make_location(
+            name="Acme Dental",
+            contact=Contact(phone=None),
+            address=Address(street="339 Squire Rd Ste 200"),
+        )
+
+        # Execute
+        result = evaluate_pair(loc1, loc2)
+
+        # Verify
+        assert result is None
+
+    def test_floor_does_not_block_address_match(self, make_location):
+        # Setup
+        loc1 = make_location(
+            name="Reuse Center",
+            contact=Contact(phone=None),
+            address=Address(street="12 Main Street", unit="2nd Floor"),
+        )
+        loc2 = make_location(
+            name="Reuse Center",
+            contact=Contact(phone=None),
+            address=Address(street="12 Main St", unit="Ste 200"),
+        )
+
+        # Execute
+        result = evaluate_pair(loc1, loc2)
+
+        # Verify
+        assert result == MatchTier.ADDRESS
+
+    def test_different_units_block_even_with_same_name(self, make_location):
+        # Setup
+        loc1 = make_location(
+            name="Reuse Center",
+            contact=Contact(phone=None),
+            address=Address(street="12 Main Street", unit="Suite 4"),
+        )
+        loc2 = make_location(
+            name="Reuse Center",
+            contact=Contact(phone=None),
+            address=Address(street="12 Main St", unit="Ste 5"),
+        )
+
+        # Execute
+        result = evaluate_pair(loc1, loc2)
+
+        # Verify
+        assert result is None
 
     def test_address_tier_house_number_with_letter_suffix(self, make_location):
         # House numbers with letters (e.g. subdivided properties) should match
