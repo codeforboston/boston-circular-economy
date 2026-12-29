@@ -7,6 +7,8 @@ from etl.jobs.source_args import parse_sources
 from etl.merge_processor import MergeProcessor
 from etl.resolve_id import resolve_location_ids
 
+from etl.service_claims import attach_service_claims
+
 
 def main(argv: list[str] | None = None) -> None:
     sources = parse_sources(argv)
@@ -27,6 +29,14 @@ def main(argv: list[str] | None = None) -> None:
         merged_locations, 
         merged_locations_provenance,
         previous_location_provenance=store.read_location_provenance())
+    try:
+        service_claims = store.read_service_claims()
+    except FileNotFoundError:
+        service_claims = []
+
+    attach_service_claims(
+        merged_locations, merged_locations_provenance, service_claims
+    )
 
     store.write_location_provenance(merged_locations_provenance)
     store.write_output_locations(merged_locations)
