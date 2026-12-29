@@ -1,22 +1,23 @@
 import os
 from pathlib import Path
 
-from contracts.domain import DataSource
 from data_store import LocalDataStore
 
+from etl.jobs.source_args import parse_sources
 from etl.merge_processor import MergeProcessor
 from etl.resolve_id import resolve_location_ids
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    sources = parse_sources(argv)
+
     # Reads NormalizedLocation source snapshots and writes final Location output.
     # Write data to the directory specified by the ETL_DATA_DIR env var, defaulting
     # to "data" under the current working directory if the env var is not set
     data_dir = Path(os.environ.get("ETL_DATA_DIR", "data"))
     store = LocalDataStore(data_dir)
     locations_by_source = {
-        DataSource.GOOGLE_PLACES: store.read_source_snapshot(DataSource.GOOGLE_PLACES),
-        DataSource.OPENSTREETMAP: store.read_source_snapshot(DataSource.OPENSTREETMAP),
+        source: store.read_source_snapshot(source) for source in sources
     }
     merged_locations, merged_locations_provenance = MergeProcessor().process(locations_by_source)
 

@@ -35,7 +35,7 @@ def test_merge_job_writes_final_locations(tmp_path, make_location, monkeypatch):
             lat=42.35, lon=-71.05, contact=Contact(phone="617-555-0100"),
         )])
     monkeypatch.setenv("ETL_DATA_DIR", str(tmp_path))
-    main()
+    main(["--sources", *[source.value for source in DataSource]])
     output = store.read_output_locations()
     assert len(output) == 1
     assert type(output[0]) is Location
@@ -43,6 +43,26 @@ def test_merge_job_writes_final_locations(tmp_path, make_location, monkeypatch):
     assert len(provenance) == 1
     assert provenance[0].location_id == output[0].id
     assert provenance[0].source_to_id == {source: "same-id" for source in DataSource}
+
+
+def test_merge_job_reads_only_openstreetmap_by_default(tmp_path, make_location, monkeypatch):
+    store = LocalDataStore(tmp_path)
+    for source in DataSource:
+        store.write_source_snapshot(source, [make_location(data_source=source)])
+    monkeypatch.setenv("ETL_DATA_DIR", str(tmp_path))
+    main([])
+    provenance = store.read_location_provenance()
+    assert [set(p.source_to_id) for p in provenance] == [{DataSource.OPENSTREETMAP}]
+
+
+def test_merge_job_runs_without_a_google_snapshot(tmp_path, make_location, monkeypatch):
+    store = LocalDataStore(tmp_path)
+    store.write_source_snapshot(
+        DataSource.OPENSTREETMAP, [make_location(data_source=DataSource.OPENSTREETMAP)]
+    )
+    monkeypatch.setenv("ETL_DATA_DIR", str(tmp_path))
+    main([])
+    assert len(store.read_output_locations()) == 1
 
 
 def test_output_ids_distinguish_sources(tmp_path, make_location):
