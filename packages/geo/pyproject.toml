@@ -1,0 +1,13 @@
+[project]
+name = "boston-circular-economy-geo"
+version = "0.1.0"
+description = "Shared geographic helpers (distance, zip centers) for boston circular economy project"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.10,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "geo"

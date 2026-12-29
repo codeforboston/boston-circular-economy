@@ -1,11 +1,12 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14"
 
 [manifest]
 members = [
     "boston-circular-economy-contracts",
     "boston-circular-economy-data-store",
+    "boston-circular-economy-geo",
     "etl",
     "server",
 ]
@@ -65,6 +66,11 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "boston-circular-economy-contracts", editable = "packages/contracts" }]
+
+[[package]]
+name = "boston-circular-economy-geo"
+version = "0.1.0"
+source = { editable = "packages/geo" }
 
 [[package]]
 name = "certifi"
