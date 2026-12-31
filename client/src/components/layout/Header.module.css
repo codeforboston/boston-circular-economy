@@ -1,0 +1,10 @@
+.header {
+    padding: 1rem;
+    border-bottom: 1px solid #ccc;
+}
+
+.title {
+    font-weight: bold;
+    text-decoration: none;
+    color: inherit;
+}
