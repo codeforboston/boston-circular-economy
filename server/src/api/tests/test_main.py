@@ -3,7 +3,7 @@ from pathlib import Path
 
 from data_store.local_data_store import LocalDataStore
 from fastapi.testclient import TestClient
-import uuid
+import logging
 
 TEST_FILE = Path(__file__).resolve()
 REPO_ROOT = TEST_FILE.parents[4]
@@ -13,7 +13,6 @@ sys.path.insert(0, str(SERVER_SRC))
 
 import main
 
-
 client = TestClient(main.app)
 
 def test_app_metadata():
@@ -21,6 +20,10 @@ def test_app_metadata():
     assert main.app.description == "API for interacting with server-side functionalities"
     assert main.app.version == "0.1.0"
 
+def test_startup_log(caplog):
+    caplog.set_level(logging.INFO)
+    main.get_application()
+    assert "App is running" in caplog.text
 
 def test_ping():
     response = client.get("/api/v1/ping")
@@ -94,7 +97,7 @@ def test_request_validation_handler(monkeypatch):
             "details": None,
         }
 
-def test_all_other_errors(monkeypatch):
+def test_generic_error_handler(monkeypatch):
 
     monkeypatch.setattr(
         LocalDataStore,
@@ -152,3 +155,82 @@ def test_middleware_sets_header_on_error_responses(monkeypatch):
     assert response.status_code == 500
     assert response.headers["X-Request-ID"] == "test-request-id"
 
+
+def test_logging_generic_handler(monkeypatch, caplog):
+    monkeypatch.setattr(
+           LocalDataStore,
+           "read_output_locations",
+           raise_unexpected_error,
+       )
+   
+    monkeypatch.setattr(
+            main.uuid,
+            "uuid4",
+            mock_request_id,
+        )
+   
+    test_client = TestClient(main.app, raise_server_exceptions=False)
+    caplog.set_level(logging.ERROR)
+    test_client.get("/api/v1/search")
+
+    records = [
+        record
+        for record in caplog.records
+        if record.name == "main"
+        and record.getMessage() == "Unhandled request exception"
+    ]
+    assert len(records) == 1
+    record = records[0]
+    assert record.request_id == "test-request-id"
+    assert record.method == "GET"
+    assert record.path == "/api/v1/search"
+    assert record.error_code == "INTERNAL_SERVER_ERROR"
+
+    
+    
+def test_logging_input_validation(monkeypatch, caplog):
+    monkeypatch.setattr(
+         main.uuid,
+         "uuid4",
+         mock_request_id,
+    )
+    caplog.set_level(logging.INFO, logger="main")
+    client.post("/api/v1/feedback", json={"invalid": "data"})
+    
+    records = [
+        record
+        for record in caplog.records
+        if record.name == "main"
+        and record.getMessage() == "Request validation failed"
+    ]
+    assert len(records) == 1
+    
+    record = records[0]
+    assert record.request_id == "test-request-id"
+    assert record.method == "POST"
+    assert record.path == "/api/v1/feedback"
+    assert record.error_code == "INVALID_INPUT"
+
+def test_logging_file_not_found(monkeypatch, caplog):
+    monkeypatch.setattr(
+            main.uuid,
+            "uuid4",
+            mock_request_id,
+        )
+    caplog.set_level(logging.INFO, logger="main")
+    client.get("/api/v1/search")
+
+    records = [
+        record
+        for record in caplog.records
+        if record.name == "main"
+        and record.getMessage() == "Location data is not available yet."
+    ]
+    assert len(records) == 1
+
+    record = records[0]
+    assert record.request_id == "test-request-id"
+    assert record.method == "GET"
+    assert record.path == "/api/v1/search"
+    assert record.error_code == "LOCATION_DATA_UNAVAILABLE"
+    

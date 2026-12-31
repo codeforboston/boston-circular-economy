@@ -1,16 +1,90 @@
+import logging
+import logging.config
+
 from api.public.router import router as public_router
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from api.public.schema import ErrorResponse
+from utils.logger_config import CONFIG
 from utils.constants import ERROR_CODES
 import uuid
 
-app = FastAPI(
-    title="Boston Circular Economy API",
-    description="API for interacting with server-side functionalities",
-    version="0.1.0",
-)
+logger = logging.getLogger(__name__)
+
+CONFIG = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "simple": {
+          "format": (
+                "%(levelname)8s %(name)s "
+                "request_id=%(request_id)s "
+                "method=%(method)s "
+                "path=%(path)s "
+                "error_code=%(error_code)s "
+                "%(message)s"
+            ),
+            "defaults": {
+                "request_id": "-",
+                "method": "-",
+                "path": "-",
+                "error_code": "-",
+            },
+        }
+    },
+    "handlers": {
+        "stdout": {
+            "class": "logging.StreamHandler",
+            "level": "INFO",
+            "formatter": "simple",
+            "stream": "ext://sys.stdout",
+        },
+        "stderr": {
+            "class": "logging.StreamHandler",
+            "level": "ERROR",
+            "formatter": "simple",
+            "stream": "ext://sys.stderr",
+        }
+    },
+    "root": {
+        "level": "INFO",
+        "handlers": ["stdout", "stderr"]
+    }
+}
+
+def filter_maker(level):
+    level = getattr(logging, level)
+
+    def filter(record):
+        return record.levelno <= level
+
+    return filter
+
+logging.config.dictConfig(CONFIG)
+
+
+def get_application() -> FastAPI:
+
+    app = FastAPI(
+        title="Boston Circular Economy API",
+        description="API for interacting with server-side functionalities",
+        version="0.1.0",
+    )
+    
+    app.include_router(
+        public_router,
+        prefix="/api/v1",
+        tags=["public"],
+    )
+    
+    logger.info("App is running", extra={})
+
+    return app
+
+
+app = get_application()
+
 
 """Middleware to add a unique request ID header to each request and response."""
 @app.middleware("http")
@@ -32,6 +106,19 @@ def handle_HTTPException(request: Request, error: HTTPException) -> JSONResponse
     retryable=False,
     details=None,
     )
+
+    logger.info(
+        str(error.detail),
+        extra={
+            "request_id": request.state.request_id,
+            "method": request.method,
+            "path": request.url.path,
+            "error_code": ERROR_CODES.get(error.status_code, "UNKNOWN_ERROR"),
+        },
+        exc_info=(type(error), error, error.__traceback__),
+    )
+
+
     # construct an instance of schema, convert resulting pydantic object into regular dictionary and return as JSON
     return JSONResponse(
         status_code=error.status_code,
@@ -49,6 +136,18 @@ def handle_request_validation_error(request: Request, error: RequestValidationEr
         retryable=True,
         details=None,
     )
+
+    logger.info(
+        "Request validation failed",
+        extra={
+            "request_id": request.state.request_id,
+            "method": request.method,
+            "path": request.url.path,
+            "error_code": "INVALID_INPUT",
+        },
+        exc_info=(type(error), error, error.__traceback__),
+    )
+
     # Error path will not be handled by the middleware, so we manually add the request ID header.
     return JSONResponse(
         status_code=422,
@@ -66,14 +165,21 @@ def handle_generic_exception(request: Request, error: Exception) -> JSONResponse
         retryable=False,
         details=None,
     )
+    
+    logger.error(
+    "Unhandled request exception",
+    extra={
+        "request_id": request.state.request_id,
+        "method": request.method,
+        "path": request.url.path,
+        "error_code": "INTERNAL_SERVER_ERROR",
+    },
+    exc_info=(type(error), error, error.__traceback__),
+    )
+    
+    
     return JSONResponse(
         status_code=500,
         content=error_response.model_dump(),
         headers={"X-Request-ID": request.state.request_id},
     )
-
-app.include_router(
-    public_router,
-    prefix="/api/v1",
-    tags=["public"],
-)
