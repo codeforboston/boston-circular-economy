@@ -9,10 +9,12 @@ from contracts.domain import (
     DataSource,
     Location,
     LocationProvenance,
+    NormalizedLocation,
     Service,
 )
 
 from etl.dtos import MatchGroup
+from etl.matching import normalize_phones, normalize_street
 
 # Source priority for most fields: prefer Google, fall back to OSM
 SOURCE_PRIORITY = [DataSource.GOOGLE_PLACES, DataSource.OPENSTREETMAP]
@@ -25,7 +27,7 @@ def merge_group(group: MatchGroup) -> tuple[Location, LocationProvenance]:
     Applies field-level merge policies:
     - Most fields: first non-empty value in SOURCE_PRIORITY order
     - lat/lon: taken as a pair from one source (Google preferred)
-    - address: taken as a unit from the source with more non-null components
+    - address: most complete address, filling a missing unit on agreement
     - services: union across sources, deduplicated
     - availability: prefer source with opening_hours (OSM preferred)
     - last_verified: latest date
@@ -58,8 +60,7 @@ def merge_group(group: MatchGroup) -> tuple[Location, LocationProvenance]:
     lat = coords_source.lat
     lon = coords_source.lon
 
-    # address: taken as a unit from the source with more non-null components
-    address = _merge_address([loc.address for loc in locs])
+    address = _merge_address(locs)
 
     # contact: merged per subfield
     contact = _merge_contact([loc.contact for loc in locs])
@@ -91,23 +92,43 @@ def merge_group(group: MatchGroup) -> tuple[Location, LocationProvenance]:
     )
 
 
-def _merge_address(addresses: list[Address]) -> Address:
-    """
-    Merge addresses by taking the most complete one as a unit.
+def _merge_address(locs: list[NormalizedLocation]) -> Address:
+    """Choose the more complete of the two addresses. Source priority breaks ties."""
 
-    Completeness is measured by number of non-null fields.
-    This prevents mixing a street from one source with a postcode from another.
-    """
-
-    def completeness(addr: Address) -> int:
+    def completeness(loc: NormalizedLocation) -> int:
+        addr = loc.address
         return sum(
             1
             for field in [addr.street, addr.city, addr.state, addr.postcode]
             if field is not None
         )
 
-    # Sort by completeness descending, take the most complete
-    return max(addresses, key=completeness)
+    preferred, secondary = sorted(locs, key=completeness, reverse=True)
+    addr, other = preferred.address, secondary.address
+    if addr.unit or not other.unit:
+        return addr
+
+    # A phone or name match can group records from different buildings.
+    # Require exact agreement here, even when the matching tier was fuzzy.
+    if (addr.city, addr.state, addr.postcode) != (
+        other.city,
+        other.state,
+        other.postcode,
+    ):
+        return addr
+    street = normalize_street(addr.street, require_street_only=True)
+    if not street or street != normalize_street(other.street, require_street_only=True):
+        return addr
+
+    phone, other_phone = preferred.contact.phone, secondary.contact.phone
+    if (
+        phone
+        and other_phone
+        and normalize_phones(phone).isdisjoint(normalize_phones(other_phone))
+    ):
+        return addr
+
+    return addr.model_copy(update={"unit": other.unit})
 
 
 def _merge_contact(contacts: list[Contact]) -> Contact:
