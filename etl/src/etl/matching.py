@@ -117,7 +117,9 @@ def normalize_phones(raw_phone: str | None) -> set[str]:
     return valid
 
 
-def normalize_street(raw_street: str | None) -> tuple[str, str | None] | None:
+def normalize_street(
+    raw_street: str | None, *, require_street_only: bool = False
+) -> tuple[str, str | None] | None:
     """
     Normalize a street line to canonical USPS form, separating unit designators.
 
@@ -135,6 +137,8 @@ def normalize_street(raw_street: str | None) -> tuple[str, str | None] | None:
 
     Args:
         raw_street: Raw street line, e.g. "230 Elm Street" or "119 Braintree St Ste 405".
+        require_street_only: Reject extra fields such as a city or a second
+            address line. Even a floor or suite list can have no single unit ID.
 
     Returns:
         Tuple of (street_line, unit_id) where street_line is the normalized street
@@ -153,6 +157,10 @@ def normalize_street(raw_street: str | None) -> tuple[str, str | None] | None:
         if not line1:
             return None
         line2 = normalized.get("address_line_2")
+        if require_street_only and any(
+            value for key, value in normalized.items() if key != "address_line_1"
+        ):
+            return None
 
         # Extract unit identifier from line2 if present
         unit_id = extract_unit_identifier(line2)

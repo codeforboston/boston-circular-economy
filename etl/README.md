@@ -144,7 +144,7 @@ The [`MergeProcessor`](src/etl/merge_processor.py) deduplicates and merges locat
 **Stage 3: merge()** — Merges each match group into a single location:
 - Most fields: first non-empty value (Google → OSM priority)
 - `lat`/`lon`: taken as a pair from one source (never averaged)
-- `address`: taken as a unit from the most complete source
+- `address`: most complete source (Google wins ties). Fill a missing unit from the other source only when the normalized street, city, state and postcode agree. Both street fields must be street lines only, without embedded units, floors or locality details. If both sources supply phone numbers, they must share a normalized number.
 - `contact`: merged per subfield (phone from Google, email from OSM, etc.)
 - `services`: union across sources, deduplicated
 - `availability`: prefers source with `opening_hours`

@@ -1,5 +1,6 @@
 import uuid
 
+import pytest
 from contracts.domain import (
     Activity,
     Address,
@@ -80,6 +81,82 @@ class TestMergeGroup:
 
         # Should take OSM's more complete address
         assert result.address == complete
+
+    @pytest.mark.parametrize(
+        ("google_phone", "osm_phone"),
+        [
+            (None, None),
+            ("781-555-0182", None),
+            (None, "781-555-0182"),
+            ("(781) 555-0182", "781-555-0183;+1 781 555 0182"),
+        ],
+    )
+    def test_fill_missing_unit_without_replacing_address(
+        self, make_location, google_phone, osm_phone
+    ):
+        google = Address(
+            street="339 Squire Rd", city="Revere", state="MA", postcode="02151"
+        )
+        osm = google.model_copy(update={"street": "339 Squire Road", "unit": "160"})
+        group = {
+            DataSource.OPENSTREETMAP: make_location(
+                data_source=DataSource.OPENSTREETMAP,
+                address=osm,
+                contact=Contact(phone=osm_phone),
+            ),
+            DataSource.GOOGLE_PLACES: make_location(
+                address=google, contact=Contact(phone=google_phone)
+            ),
+        }
+
+        result, _ = merge_group(group)
+
+        assert result.address == google.model_copy(update={"unit": "160"})
+        assert google.unit is None
+
+    @pytest.mark.parametrize(
+        ("google_fields", "osm_fields", "osm_phone"),
+        [
+            ({"unit": "155"}, {}, None),
+            ({"street": "339 Squire Rd Ste 155"}, {}, None),
+            ({"street": "339 Squire Rd Floor 4"}, {}, None),
+            ({"street": "339 Squire Rd Suite 210, 211"}, {}, None),
+            ({}, {"street": "339 Squire Rd Rear"}, None),
+            ({"street": "339 Squire Rd, Boston MA 02128"}, {}, None),
+            ({}, {"street": "339 Squire Rd 02152"}, None),
+            ({}, {"street": "338 Squire Rd"}, None),
+            ({"street": None}, {"street": None}, None),
+            ({"street": "N/A"}, {"street": "N/A"}, None),
+            ({}, {"city": "Boston"}, None),
+            ({}, {"state": "NH"}, None),
+            ({}, {"postcode": "02150"}, None),
+            ({}, {"postcode": None}, None),
+            ({}, {}, "781-555-0183"),
+            ({}, {}, "unlisted"),
+        ],
+    )
+    def test_do_not_borrow_unit_when_unsafe(
+        self, make_location, google_fields, osm_fields, osm_phone
+    ):
+        base = Address(
+            street="339 Squire Rd", city="Revere", state="MA", postcode="02151"
+        )
+        google = base.model_copy(update=google_fields)
+        osm = base.model_copy(update={"unit": "160", **osm_fields})
+        group = {
+            DataSource.GOOGLE_PLACES: make_location(
+                address=google, contact=Contact(phone="781-555-0182")
+            ),
+            DataSource.OPENSTREETMAP: make_location(
+                data_source=DataSource.OPENSTREETMAP,
+                address=osm,
+                contact=Contact(phone=osm_phone),
+            ),
+        }
+
+        result, _ = merge_group(group)
+
+        assert result.address == google
 
     def test_contact_merged_per_subfield(self, make_location):
         google_contact = Contact(
