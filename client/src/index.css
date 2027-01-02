@@ -20,90 +20,6 @@ body {
   background: #f7f7f7;
 }
 
-/* City of Boston masthead (utility bar + main header row). */
-.city-header {
-  background: #091f2f;
-  color: white;
-  text-align: center;
-}
-
-.city-utility {
-  min-height: 31px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 10px;
-}
-
-.city-utility a {
-  color: #8fd3ff;
-}
-
-.city-main {
-  height: 66px;
-  display: flex;
-  align-items: center;
-  padding: 0 18px;
-  background: #091f2f;
-}
-
-.menu-button {
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: #d22d27;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  cursor: pointer;
-}
-
-.menu-button span {
-  width: 20px;
-  height: 2px;
-  background: white;
-}
-
-.bos-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-left: 10px;
-  color: white;
-  border-bottom: 5px solid #fb4d42;
-  font-size: 44px;
-  line-height: 42px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.language-button,
-.search-button {
-  border: 0;
-  background: transparent;
-  color: #091f2f;
-  height: 66px;
-  margin-left: auto;
-  padding: 0 12px;
-  background: white;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.search-button {
-  width: 48px;
-  margin-left: 0;
-  color: #d22d27;
-  font-size: 34px;
-  line-height: 1;
-}
-
 /* Main white content card that holds each decision page. */
 .decision-panel {
   width: min(390px, calc(100% - 32px));
@@ -491,10 +407,5 @@ body {
 @media (min-width: 700px) {
   .decision-panel {
     width: 420px;
-  }
-
-  .city-main {
-    width: 420px;
-    margin: 0 auto;
   }
 }

@@ -48,23 +48,6 @@ function JoinPage() {
 
   return (
     <main className="decision-page">
-      <header className="city-header">
-        <div className="city-utility">
-          <span>Official website of the City of Boston</span>
-          <a href="#top">Here’s how you know</a>
-        </div>
-        <div className="city-main">
-          <button className="menu-button" type="button" aria-label="Open menu">
-            <span />
-            <span />
-            <span />
-          </button>
-          <Link to="/" className="bos-logo" aria-label="Boston home">B</Link>
-          <button className="language-button" type="button">🌐 Español</button>
-          <button className="search-button" type="button" aria-label="Search">⌕</button>
-        </div>
-      </header>
-
       <section className="decision-panel reuse-panel">
         <div className="reuse-heading">
           <span className="back-link">
